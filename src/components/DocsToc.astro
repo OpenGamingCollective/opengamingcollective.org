@@ -1,0 +1,17 @@
+---
+import type { MarkdownHeading } from "astro";
+
+interface Props {
+  headings: MarkdownHeading[];
+  label?: boolean;
+}
+const { headings, label = true } = Astro.props;
+---
+<nav aria-label="On this page" class="docs-toc-list">
+  {label && <p class="docs-nav-label">On this page</p>}
+  <ul>
+    {headings.map((h) => (
+      <li><a href={`#${h.slug}`}>{h.text}</a></li>
+    ))}
+  </ul>
+</nav>

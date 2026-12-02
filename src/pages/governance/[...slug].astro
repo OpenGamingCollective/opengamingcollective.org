@@ -1,0 +1,117 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import DocsNav from "../../components/DocsNav.astro";
+import DocsToc from "../../components/DocsToc.astro";
+import { getCollection, render } from "astro:content";
+import { hrefOf, lastUpdatedOf, routeOf, sortDocs, sourceUrlOf, titleOf, type Doc } from "../../lib/governance";
+
+export async function getStaticPaths() {
+  const docs = await getCollection("governance");
+  return docs.map((doc) => ({
+    params: { slug: routeOf(doc) || undefined },
+    props: { doc },
+  }));
+}
+
+const { doc } = Astro.props as { doc: Doc };
+const { Content, headings } = await render(doc);
+const toc = headings.filter((h) => h.depth === 2);
+const hasToc = toc.length > 1;
+
+const docs = sortDocs(await getCollection("governance"));
+const current = hrefOf(doc);
+const updated = lastUpdatedOf(doc);
+---
+
+<Layout title={`${titleOf(doc)} | Open Gaming Collective`}>
+  <div class="docs-bar">
+    <div class="docs-bar-inner">
+      <details class="docs-bar-menu">
+        <summary>Menu</summary>
+        <div class="docs-bar-panel">
+          <DocsNav docs={docs} current={current} />
+        </div>
+      </details>
+      {hasToc && (
+        <details class="docs-bar-toc">
+          <summary>On this page <span class="docs-bar-current">{toc[0].text}</span></summary>
+          <div class="docs-bar-panel">
+            <DocsToc headings={toc} label={false} />
+          </div>
+        </details>
+      )}
+    </div>
+  </div>
+
+  <div class="docs-layout">
+    <aside class="docs-sidebar">
+      <DocsNav docs={docs} current={current} />
+    </aside>
+
+    <article class="docs-article">
+      <p class="docs-meta">
+        {updated && (
+          <>
+            Last updated{" "}
+            <time datetime={updated.toISOString()}>
+              {updated.toLocaleDateString("en", { year: "numeric", month: "long", day: "numeric" })}
+            </time>
+            {" · "}
+          </>
+        )}
+        <a href={sourceUrlOf(doc)} target="_blank" rel="noopener noreferrer">View on GitHub</a>
+      </p>
+      <div class="markdown-content">
+        <Content />
+      </div>
+    </article>
+
+    {hasToc && (
+      <aside class="docs-toc">
+        <DocsToc headings={toc} />
+      </aside>
+    )}
+  </div>
+</Layout>
+
+<script>
+  const header = document.querySelector<HTMLElement>(".site-header");
+  const setHeaderHeight = () =>
+    document.documentElement.style.setProperty("--header-height", `${header?.offsetHeight ?? 69}px`);
+  setHeaderHeight();
+  addEventListener("resize", setHeaderHeight);
+
+  const bar = document.querySelector<HTMLElement>(".docs-bar");
+  const dropdowns = [...document.querySelectorAll<HTMLDetailsElement>(".docs-bar details")];
+
+  dropdowns.forEach((d) =>
+    d.addEventListener("toggle", () => {
+      if (d.open) dropdowns.forEach((o) => o !== d && (o.open = false));
+    }),
+  );
+  bar?.addEventListener("click", (e) => {
+    if ((e.target as HTMLElement).closest("a")) dropdowns.forEach((d) => (d.open = false));
+  });
+  document.addEventListener("click", (e) => {
+    if (!bar?.contains(e.target as Node)) dropdowns.forEach((d) => (d.open = false));
+  });
+
+  const tocLinks = [...document.querySelectorAll<HTMLAnchorElement>(".docs-toc-list a")];
+  const ids = [...new Set(tocLinks.map((a) => decodeURIComponent(a.hash.slice(1))))];
+  const headings = ids.map((id) => document.getElementById(id)).filter((h): h is HTMLElement => h !== null);
+  const currentLabel = document.querySelector(".docs-bar-current");
+
+  const update = () => {
+    let active = headings[0];
+    for (const h of headings) {
+      if (h.getBoundingClientRect().top <= 200) active = h;
+    }
+    tocLinks.forEach((a) => a.classList.toggle("is-active", a.hash === `#${active?.id}`));
+    if (currentLabel && active) currentLabel.textContent = active.textContent;
+  };
+
+  if (headings.length) {
+    addEventListener("scroll", update, { passive: true });
+    update();
+  }
+</script>

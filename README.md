@@ -25,15 +25,22 @@ pnpm run build
 
 ## Governance Content
 
-The governance page is built from a versioned local snapshot at `src/content/governance/index.md`.
+The `/governance` pages are built directly from the Markdown files in
+[organization-governance](https://github.com/OpenGamingCollective/organization-governance)
+(every `.md` except the root `README.md`), one page per document.
 
-Refresh that snapshot from the upstream governance repository with:
+Locally, the build reads a sibling clone at `../organization-governance`
+(whatever branch it has checked out). Point it elsewhere with:
 
 ```bash
-pnpm run sync:governance
+GOVERNANCE_DIR=/path/to/organization-governance pnpm dev
 ```
 
-This keeps production builds deterministic while preserving the upstream source of truth.
+In CI, the deploy workflow checks out that repo's `main` into
+`.external/organization-governance`. The site redeploys whenever governance or
+infra pushes to `main`: their `notify-website` workflow sends a
+`repository_dispatch` (`upstream-content-updated`) using the
+`WEBSITE_DISPATCH_TOKEN` secret.
 
 ## Analytics (Plausible)
 

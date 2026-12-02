@@ -1,0 +1,30 @@
+---
+import { hrefOf, sectionOf, titleOf, type Doc } from "../lib/governance";
+
+interface Props {
+  docs: Doc[];
+  current: string;
+}
+const { docs, current } = Astro.props;
+
+const sections = [...new Set(docs.map(sectionOf))].map((name) => ({
+  label: name ? name[0].toUpperCase() + name.slice(1) : "",
+  docs: docs.filter((d) => sectionOf(d) === name),
+}));
+---
+<nav aria-label="Governance documents" class="docs-nav">
+  {sections.map((section) => (
+    <div class="docs-nav-group">
+      {section.label && <p class="docs-nav-label">{section.label}</p>}
+      <ul>
+        {section.docs.map((d) => (
+          <li>
+            <a href={hrefOf(d)} aria-current={hrefOf(d) === current ? "page" : undefined}>
+              {titleOf(d)}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+</nav>

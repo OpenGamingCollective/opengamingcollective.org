@@ -1,5 +1,4 @@
-/* Theme follows the OS unless the toggle sets data-theme on <html>.
-   Every colour is light-dark(light, dark), resolved from color-scheme. */
+/* Follows the OS theme unless the toggle sets data-theme on <html>. */
 :root {
   color-scheme: light dark;
 }
@@ -78,7 +77,6 @@ body {
   min-height: calc(100vh - 220px);
 }
 
-/* Full-width bar pinned to the top; its content lines up with the page via .container. */
 .site-header {
   position: sticky;
   top: 0;
@@ -88,7 +86,6 @@ body {
   border-bottom: 1px solid var(--border);
 }
 
-/* Mirrors the header: full width, flat, a hairline on the inner edge. */
 .site-footer {
   margin-top: var(--space-6);
   padding: var(--space-3) 0;
@@ -185,8 +182,6 @@ nav {
   gap: 0.25rem;
 }
 
-/* Separates the link icons (GitHub, Discord) from the theme setting,
-   the same grouping VitePress, Starlight and Tauri use. */
 .nav-divider {
   width: 1px;
   height: 1.25rem;
@@ -204,7 +199,6 @@ nav {
   height: 1.15rem;
 }
 
-/* Desktop shows every link; the menu button only appears on small screens. */
 .menu-toggle {
   display: none;
 }
@@ -218,7 +212,7 @@ nav {
   display: inline;
 }
 
-/* Show the icon for the theme you'd switch TO. */
+/* The icon shows the theme you would switch to. */
 .theme-toggle .icon-sun {
   display: none;
 }
@@ -333,10 +327,7 @@ a:hover {
   opacity: 0.8;
 }
 
-/* Links inside running text: teal + bold alone reads as emphasis, so they
-   also get an underline, and ↗ when they open another site (same treatment
-   as the member names). Nav, buttons, cards, tags and footer links have
-   their own affordances and aren't matched here. */
+/* Inline text links: underline, plus ↗ when external. */
 :is(.lead-text, .statement, .section-note, .project-group-intro) a {
   text-decoration: underline;
   text-decoration-thickness: 1px;
@@ -373,8 +364,6 @@ code {
   font-size: 0.85em;
 }
 
-/* One deliberate offset below the header instead of stacked margins:
-   ~100px on desktop, ~60px on phones (plus .site-main's top padding). */
 .hero {
   padding-top: clamp(2rem, 1rem + 5vw, 5rem);
   padding-bottom: var(--space-3);
@@ -446,7 +435,6 @@ code {
   gap: var(--space-3);
 }
 
-/* Cards aren't clickable as a whole, so they don't lift or glow on hover. */
 .card {
   background: var(--card-bg);
   padding: var(--space-3);
@@ -480,8 +468,6 @@ code {
   line-height: 1.65;
 }
 
-/* Founding members: stacked rows divided by hairlines (the pattern Valkey
-   and OpenTofu use for members with long statements), not a card grid. */
 .member-rows {
   border-top: 1px solid var(--border);
 }
@@ -502,8 +488,6 @@ code {
   text-wrap: balance;
 }
 
-/* External links: a quiet underline plus ↗ so they read as clickable
-   without turning the whole name column teal. */
 .member-name a {
   color: var(--text);
   text-decoration: underline;
@@ -587,8 +571,6 @@ code {
   transform: translateY(-2px);
 }
 
-/* Projects are split by how OGC works on them, so the Upstream First
-   explanation sits right next to the projects it actually applies to. */
 .project-group + .project-group {
   margin-top: var(--space-5);
 }
@@ -611,13 +593,10 @@ code {
   white-space: nowrap;
 }
 
-/* A group without an intro line still needs room before its cards. */
 .project-group-title + .project-grid {
   margin-top: var(--space-2);
 }
 
-/* Card footer: pinned to the bottom with a divider so credits line up and
-   read as part of the card, even when descriptions differ in length. */
 .project-card .project-by {
   margin-top: auto;
   padding-top: 0.75rem;
@@ -627,26 +606,21 @@ code {
   color: var(--text-muted);
 }
 
-/* Same pattern as "Represented by": muted label, emphasized name. */
 .project-by-name {
   color: var(--text);
   font-weight: 600;
 }
 
-/* Keeps a gap above the footer when the description is the tallest content. */
 .project-card p:has(+ .project-by) {
   margin-bottom: var(--space-2);
 }
 
-/* Fills the row: one project spans it, two sit side by side. */
 .project-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: var(--space-3);
 }
 
-/* Project tiles: the whole card is a link, so unlike other cards it
-   responds to hover. Same name + one-liner pattern as Fyra Labs' tiles. */
 .project-card {
   color: var(--text);
   font-weight: 400;
@@ -821,8 +795,7 @@ code {
   font-weight: 700;
 }
 
-/* Desktop: three columns with equal sides, so the links sit in the true
-   centre of the bar no matter how wide the logo or the icon group is. */
+/* Equal side columns keep the links truly centred. */
 @media (min-width: 769px) {
   nav {
     display: grid;
@@ -845,8 +818,6 @@ code {
   }
 }
 
-/* Tablets: tighter link spacing so the icon group still fits in its
-   column and the links stay centred. */
 @media (min-width: 769px) and (max-width: 1000px) {
   .nav-links {
     gap: 1.1rem;
@@ -862,7 +833,6 @@ code {
     padding: 0.5rem 0;
   }
 
-  /* Logo, theme and menu buttons share one row; links drop below when open. */
   nav {
     flex-wrap: wrap;
     gap: 0;
@@ -896,7 +866,7 @@ code {
     border-top: 1px solid var(--border);
   }
 
-  /* Without JS the links simply stay visible. */
+  /* Without JS the links stay visible. */
   .menu-ready:not(.menu-open) .nav-links {
     display: none;
   }

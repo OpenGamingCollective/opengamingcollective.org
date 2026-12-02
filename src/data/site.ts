@@ -144,7 +144,7 @@ export const downloads: DownloadLink[] = [
     title: "Bazzite",
     statement:
       "A custom image built upon Fedora for gaming on PCs and handhelds.",
-    url: "https://bazzite.gg/#download",
+    url: "https://bazzite.gg/#image-builder",
     buttonText: "Download Bazzite",
   },
   {

@@ -1,7 +1,19 @@
-<footer class="site-footer glass-shell">
-  <div class="container">
-    <p class="footer-brand">Open Gaming Collective {new Date().getFullYear()}</p>
-    <a href="https://github.com/OpenGamingCollective" target="_blank" rel="noopener noreferrer" class="github-btn">View on GitHub</a>
-    <a href="https://discord.gg/4K2pZ6abQm" target="_blank" rel="noopener noreferrer" class="discord-btn">Join the Discord</a>
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-brand">© {year} Open Gaming Collective</p>
+
+    <ul class="footer-links">
+      <li><a href="/governance">Governance</a></li>
+      <li>
+        <a href="https://github.com/OpenGamingCollective" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </li>
+      <li>
+        <a href="https://discord.gg/4K2pZ6abQm" target="_blank" rel="noopener noreferrer">Discord</a>
+      </li>
+    </ul>
   </div>
 </footer>

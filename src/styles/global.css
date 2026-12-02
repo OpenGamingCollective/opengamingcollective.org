@@ -415,12 +415,6 @@ code {
   margin-top: var(--space-5);
 }
 
-.section-stack {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-}
-
 .member-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -568,40 +562,105 @@ code {
   transform: translateY(-2px);
 }
 
-.custom-list {
-  list-style: none;
-  margin-block: 0;
+/* Projects are split by how OGC works on them, so the Upstream First
+   explanation sits right next to the projects it actually applies to. */
+.project-group + .project-group {
+  margin-top: var(--space-5);
 }
 
-.custom-list li {
-  position: relative;
-  padding-left: 1.75rem;
+.project-group-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-bottom: var(--space-1);
+}
+
+.project-group-intro {
+  max-width: 68ch;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin-bottom: var(--space-3);
+}
+
+.project-group-intro a {
+  white-space: nowrap;
+}
+
+/* A group without an intro line still needs room before its cards. */
+.project-group-title + .project-grid {
+  margin-top: var(--space-2);
+}
+
+/* Card footer: pinned to the bottom with a divider so credits line up and
+   read as part of the card, even when descriptions differ in length. */
+.project-card .project-by {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+/* Same pattern as "Represented by": muted label, emphasized name. */
+.project-by-name {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Keeps a gap above the footer when the description is the tallest content. */
+.project-card p:has(+ .project-by) {
   margin-bottom: var(--space-2);
 }
 
-.custom-list li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.6rem;
-  width: 7px;
-  height: 7px;
-  background: var(--accent);
-  transform: rotate(45deg);
+/* Fills the row: one project spans it, two sit side by side. */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-3);
 }
 
-/* The one boxed callout on the page (Upstream First). Keep it rare. */
-.highlight-box {
-  margin-block: 0;
-  padding: var(--space-4);
-  background: var(--accent-soft);
-  border-radius: var(--radius-lg);
-  border-left: 3px solid var(--accent);
-}
-
-.highlight-box p {
+/* Project tiles: the whole card is a link, so unlike other cards it
+   responds to hover. Same name + one-liner pattern as Fyra Labs' tiles. */
+.project-card {
   color: var(--text);
-  margin-bottom: 0;
+  font-weight: 400;
+  transition: border-color 0.2s ease;
+}
+
+.project-card:hover {
+  opacity: 1;
+  border-color: var(--accent);
+}
+
+.project-card h4 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: var(--space-1);
+}
+
+.project-card h4::after {
+  content: "↗";
+  margin-left: 0.25em;
+  font-size: 0.8em;
+  color: var(--text-muted);
+  transition: color 0.2s ease;
+}
+
+.project-card:hover h4::after {
+  color: var(--accent);
+}
+
+.project-card p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.section-link {
+  margin-top: var(--space-3);
+  margin-bottom: var(--space-4);
+  font-size: 0.95rem;
 }
 
 .section-note {
@@ -817,7 +876,8 @@ code {
     display: none;
   }
 
-  .member-grid {
+  .member-grid,
+  .project-grid {
     grid-template-columns: 1fr;
   }
 
@@ -828,8 +888,7 @@ code {
   }
 
   .card,
-  .markdown-shell,
-  .highlight-box {
+  .markdown-shell {
     padding: var(--space-3);
   }
 }

@@ -333,6 +333,31 @@ a:hover {
   opacity: 0.8;
 }
 
+/* Links inside running text: teal + bold alone reads as emphasis, so they
+   also get an underline, and ↗ when they open another site (same treatment
+   as the member names). Nav, buttons, cards, tags and footer links have
+   their own affordances and aren't matched here. */
+:is(.lead-text, .statement, .section-note, .project-group-intro) a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.2s ease;
+}
+
+:is(.lead-text, .statement, .section-note, .project-group-intro) a:hover {
+  opacity: 1;
+  text-decoration-color: var(--accent);
+}
+
+:is(.lead-text, .statement, .section-note, .project-group-intro) a[target="_blank"]::after {
+  content: "↗";
+  display: inline-block;
+  margin-left: 0.1em;
+  font-size: 0.8em;
+  text-decoration: none;
+}
+
 a:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;

@@ -669,6 +669,12 @@ code {
   margin-top: auto;
 }
 
+.card-action[target="_blank"]::after {
+  content: "↗";
+  margin-left: 0.3em;
+  font-size: 0.85em;
+}
+
 .markdown-shell {
   padding: var(--space-4);
   background: var(--card-bg);

@@ -468,10 +468,6 @@ code {
   line-height: 1.65;
 }
 
-.member-rows {
-  border-top: 1px solid var(--border);
-}
-
 .member-row {
   display: grid;
   grid-template-columns: 13rem 1fr;

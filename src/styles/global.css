@@ -420,10 +420,6 @@ code {
   color: var(--text-muted);
 }
 
-.hero-members strong {
-  color: var(--text);
-  font-weight: 600;
-}
 
 .page-section {
   margin-top: var(--space-5);
@@ -484,7 +480,7 @@ code {
   text-wrap: balance;
 }
 
-.member-name a {
+:is(.member-name, .hero-members) a {
   color: var(--text);
   text-decoration: underline;
   text-decoration-thickness: 1px;
@@ -495,20 +491,20 @@ code {
     text-decoration-color 0.2s ease;
 }
 
-.member-name a::after {
+:is(.member-name, .hero-members) a::after {
   content: "↗";
   margin-left: 0.15em;
   font-size: 0.8em;
   color: var(--text-muted);
 }
 
-.member-name a:hover {
+:is(.member-name, .hero-members) a:hover {
   opacity: 1;
   color: var(--accent);
   text-decoration-color: var(--accent);
 }
 
-.member-name a:hover::after {
+:is(.member-name, .hero-members) a:hover::after {
   color: var(--accent);
 }
 

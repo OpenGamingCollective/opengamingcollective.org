@@ -39,6 +39,14 @@ const plausibleSrc =
       content="Linux Gaming, OGC, Open Gaming Collective, SteamOS, Bazzite, Universal Blue, Gamescope, Linux Kernel"
     />
     <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      try {
+        const saved = localStorage.getItem("theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.dataset.theme = saved;
+        }
+      } catch {}
+    </script>
     <link rel="canonical" href={canonicalUrl} />
 
     <meta property="og:type" content="website" />
@@ -57,12 +65,12 @@ const plausibleSrc =
     <meta
       name="theme-color"
       media="(prefers-color-scheme: light)"
-      content="#4a3aff"
+      content="#fafafa"
     />
     <meta
       name="theme-color"
       media="(prefers-color-scheme: dark)"
-      content="#00e1ff"
+      content="#0b0b12"
     />
 
     <link

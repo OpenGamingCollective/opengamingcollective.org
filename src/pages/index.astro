@@ -4,16 +4,42 @@ import MemberCard from '../components/MemberCard.astro';
 import DownloadCard from '../components/DownloadCard.astro';
 import PageSection from '../components/PageSection.astro';
 import { downloads, members, partners } from "../data/site";
+
+// Founder names come from the member cards, so the hero never drifts from them.
+const founders = members.map((member) =>
+  member.title
+    .map((segment) => (segment.type === "link" ? segment.label : segment.text))
+    .join(""),
+);
 ---
 
 <Layout title="Open Gaming Collective | The Future of Linux Gaming">
   <section id="hero" class="hero">
     <div class="text-block">
-      <h1>Leveling Up the Ecosystem, <span>Together.</span></h1>
+      <h1>Linux gaming, <span>built together.</span></h1>
       <p class="lead-text">
-        The <strong>Open Gaming Collective (OGC)</strong> is building a
-        <strong> unified</strong> set of gaming-focused components used across
-        the Linux ecosystem.
+        The Open Gaming Collective is a working group of Linux distributions
+        and developers building a shared gaming kernel and the components
+        around it together, and sending the fixes upstream so every distro
+        benefits.
+      </p>
+      <div class="hero-actions">
+        <a href="#downloads" class="btn btn-primary">Get an OGC-powered OS</a>
+        <a
+          href="https://github.com/OpenGamingCollective"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-secondary">Contribute on GitHub</a
+        >
+      </div>
+      <p class="hero-members">
+        {"Founded by "}
+        {founders.map((name, i) => (
+          <>
+            <strong>{name}</strong>
+            {i < founders.length - 2 ? ", " : i === founders.length - 2 ? " and " : "."}
+          </>
+        ))}
       </p>
     </div>
   </section>

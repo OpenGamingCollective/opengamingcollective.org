@@ -851,6 +851,11 @@ code {
     display: inline-grid;
   }
 
+  .icon-btn {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
   .nav-links {
     order: 1;
     width: 100%;
@@ -885,5 +890,18 @@ code {
   .card,
   .markdown-shell {
     padding: var(--space-3);
+  }
+}
+
+@media (max-width: 360px) {
+  .container {
+    padding-inline: 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo {
+    width: 36px;
+    height: 36px;
   }
 }

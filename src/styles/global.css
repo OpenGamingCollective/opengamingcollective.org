@@ -604,22 +604,6 @@ code {
   margin-bottom: 0;
 }
 
-.pull-quote {
-  margin: 0;
-  padding-left: var(--space-3);
-  border-left: 2px solid var(--border);
-}
-
-.pull-quote p {
-  font-size: var(--font-lead);
-  line-height: 1.55;
-  color: var(--text-muted);
-}
-
-.pull-quote strong {
-  color: var(--text);
-}
-
 .section-note {
   margin-top: var(--space-4);
   font-size: 0.95rem;

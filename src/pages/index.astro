@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import InlineContent from '../components/InlineContent.astro';
 import MemberCard from '../components/MemberCard.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import DownloadCard from '../components/DownloadCard.astro';
@@ -9,12 +10,6 @@ import { downloads, members, partners, projects } from "../data/site";
 const upstreamFirst = projects.filter((p) => p.group === "upstream-first");
 const hosted = projects.filter((p) => p.group === "hosted");
 
-// Founder names come from the member cards, so the hero never drifts from them.
-const founders = members.map((member) =>
-  member.title
-    .map((segment) => (segment.type === "link" ? segment.label : segment.text))
-    .join(""),
-);
 ---
 
 <Layout title="Open Gaming Collective | The Future of Linux Gaming">
@@ -30,10 +25,10 @@ const founders = members.map((member) =>
       </p>
       <p class="hero-members">
         {"Founded by "}
-        {founders.map((name, i) => (
+        {members.map((member, i) => (
           <>
-            <strong>{name}</strong>
-            {i < founders.length - 2 ? ", " : i === founders.length - 2 ? " and " : "."}
+            <InlineContent segments={member.title} />
+            {i < members.length - 2 ? ", " : i === members.length - 2 ? " and " : "."}
           </>
         ))}
       </p>
@@ -76,7 +71,7 @@ const founders = members.map((member) =>
     </p>
   </PageSection>
 
-  <PageSection id="members" title="Founding Members">
+  <PageSection id="members" title="Member Organizations">
     <div class="member-rows">
       {members.map((member) => (
         <MemberCard {...member} />

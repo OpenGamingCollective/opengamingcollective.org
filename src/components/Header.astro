@@ -6,8 +6,7 @@ import ThemeToggle from "./ThemeToggle.astro";
   <nav class="container" aria-label="Primary navigation">
     <a href="/" class="logo" aria-label="Open Gaming Collective home"></a>
 
-    <!-- Links come after the buttons in the source so Tab reaches them right
-         after opening the mobile menu; CSS order puts them first on desktop. -->
+    <!-- Links after the buttons so Tab reaches them once the mobile menu opens. -->
     <div class="nav-end">
       <div class="nav-icons">
         <a
@@ -73,10 +72,6 @@ import ThemeToggle from "./ThemeToggle.astro";
 <script>
   const header = document.querySelector<HTMLElement>(".site-header");
   const menuButton = document.querySelector<HTMLButtonElement>(".menu-toggle");
-
-  // --- Mobile menu ---------------------------------------------------------
-  // Links stay visible without JS; the collapsed menu only exists once this runs.
-  header?.classList.add("menu-ready");
 
   const setMenu = (open: boolean) => {
     header?.classList.toggle("menu-open", open);

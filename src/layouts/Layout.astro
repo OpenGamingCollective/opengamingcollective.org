@@ -40,6 +40,7 @@ const plausibleSrc =
     />
     <meta name="color-scheme" content="light dark" />
     <script is:inline>
+      document.documentElement.classList.add("js");
       try {
         const saved = localStorage.getItem("theme");
         if (saved === "light" || saved === "dark") {

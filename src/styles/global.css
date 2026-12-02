@@ -329,7 +329,7 @@ a:hover {
 }
 
 /* Inline text links: underline, plus ↗ when external. */
-:is(.lead-text, .statement, .section-note, .project-group-intro) a {
+:is(.lead-text, .statement, .section-note, .subgroup-intro) a {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
@@ -337,12 +337,12 @@ a:hover {
   transition: text-decoration-color 0.2s ease;
 }
 
-:is(.lead-text, .statement, .section-note, .project-group-intro) a:hover {
+:is(.lead-text, .statement, .section-note, .subgroup-intro) a:hover {
   opacity: 1;
   text-decoration-color: var(--accent);
 }
 
-:is(.lead-text, .statement, .section-note, .project-group-intro) a[target="_blank"]::after {
+:is(.lead-text, .statement, .section-note, .subgroup-intro) a[target="_blank"]::after {
   content: "↗";
   display: inline-block;
   margin-left: 0.1em;
@@ -564,29 +564,29 @@ code {
   transform: translateY(-2px);
 }
 
-.project-group + .project-group {
+.subgroup + .subgroup {
   margin-top: var(--space-5);
 }
 
-.project-group-title {
+.subgroup-title {
   font-size: 1.25rem;
   font-weight: 700;
   letter-spacing: -0.01em;
   margin-bottom: var(--space-1);
 }
 
-.project-group-intro {
+.subgroup-intro {
   max-width: 68ch;
   font-size: 0.95rem;
   color: var(--text-muted);
   margin-bottom: var(--space-3);
 }
 
-.project-group-intro a {
+.subgroup-intro a {
   white-space: nowrap;
 }
 
-.project-group-title + .project-grid {
+.subgroup-title + .project-grid {
   margin-top: var(--space-2);
 }
 

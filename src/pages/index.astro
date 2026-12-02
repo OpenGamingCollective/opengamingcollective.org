@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import InlineContent from '../components/InlineContent.astro';
 import MemberCard from '../components/MemberCard.astro';
+import PeopleTags from '../components/PeopleTags.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import DownloadCard from '../components/DownloadCard.astro';
 import PageSection from '../components/PageSection.astro';
@@ -40,9 +41,9 @@ const hosted = projects.filter((p) => p.group === "hosted");
     title="Projects"
     lead="OGC focuses on the foundational layers of the Linux gaming stack. We host shared components, agreed upon by the members, for all to use."
   >
-    <div class="project-group">
-      <h3 class="project-group-title">Upstream first</h3>
-      <p class="project-group-intro">
+    <div class="subgroup">
+      <h3 class="subgroup-title">Upstream first</h3>
+      <p class="subgroup-intro">
         Changes go to the upstream project first. While they're in review,
         we carry them in our builds so users get them early.{" "}
         <a href="/governance#upstream-first">How Upstream First works</a>
@@ -54,9 +55,9 @@ const hosted = projects.filter((p) => p.group === "hosted");
       </div>
     </div>
 
-    <div class="project-group">
-      <h3 class="project-group-title">Hosted by OGC</h3>
-      <p class="project-group-intro">
+    <div class="subgroup">
+      <h3 class="subgroup-title">Hosted by OGC</h3>
+      <p class="subgroup-intro">
         Independent projects we nurture, and member projects hosted with us.
       </p>
       <div class="project-grid">
@@ -71,12 +72,26 @@ const hosted = projects.filter((p) => p.group === "hosted");
     </p>
   </PageSection>
 
-  <PageSection id="members" title="Member Organizations">
-    <div class="member-rows">
-      {members.map((member) => (
-        <MemberCard {...member} />
-      ))}
-      <MemberCard {...partners} isPartner={true} />
+  <PageSection id="members" title="The Collective">
+    <div class="subgroup">
+      <h3 class="subgroup-title">Member Organizations</h3>
+      <div class="member-rows">
+        {members.map((member) => (
+          <MemberCard {...member} />
+        ))}
+      </div>
+    </div>
+
+    <div class="subgroup">
+      <h3 class="subgroup-title">
+        <InlineContent segments={partners.title} />
+      </h3>
+      <p class="subgroup-intro">
+        <InlineContent segments={partners.statement} />
+      </p>
+      <div class="member-list">
+        <PeopleTags people={partners.members} />
+      </div>
     </div>
   </PageSection>
 

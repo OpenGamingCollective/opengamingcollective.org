@@ -871,7 +871,7 @@ code {
   }
 
   /* Without JS the links stay visible. */
-  .menu-ready:not(.menu-open) .nav-links {
+  .js .site-header:not(.menu-open) .nav-links {
     display: none;
   }
 

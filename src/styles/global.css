@@ -107,7 +107,8 @@ body {
 
 .footer-links {
   display: flex;
-  gap: var(--space-3);
+  flex-wrap: wrap;
+  gap: 0.5rem var(--space-3);
   list-style: none;
 }
 
@@ -892,6 +893,12 @@ code {
 }
 
 @media (max-width: 480px) {
+  .footer-links {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    column-gap: var(--space-4);
+  }
+
   .logo {
     width: 36px;
     height: 36px;

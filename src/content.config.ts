@@ -1,10 +1,11 @@
 import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
+import { GOVERNANCE_PATTERN, governanceDir } from "./lib/governance";
 
 const governance = defineCollection({
   loader: glob({
-    base: "./src/content/governance",
-    pattern: "**/*.md",
+    base: governanceDir,
+    pattern: GOVERNANCE_PATTERN,
   }),
 });
 

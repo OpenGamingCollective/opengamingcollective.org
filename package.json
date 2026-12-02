@@ -9,11 +9,9 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "prebuild": "node ./scripts/sync-governance.mjs",
     "build": "astro build",
     "preview": "astro preview",
     "preview:test": "pnpm run build && astro preview --port 8787",
-    "sync:governance": "node ./scripts/sync-governance.mjs",
     "astro": "astro",
     "upgrade:astro": "pnpm dlx @astrojs/upgrade --all",
     "format": "prettier --write .",

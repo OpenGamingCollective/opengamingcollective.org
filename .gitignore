@@ -26,3 +26,6 @@ pnpm-debug.log*
 .idea/
 
 .direnv/
+
+# other OGC repos checked out by CI
+.external/

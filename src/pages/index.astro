@@ -1,9 +1,13 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import MemberCard from '../components/MemberCard.astro';
+import ProjectCard from '../components/ProjectCard.astro';
 import DownloadCard from '../components/DownloadCard.astro';
 import PageSection from '../components/PageSection.astro';
-import { downloads, members, partners } from "../data/site";
+import { downloads, members, partners, projects } from "../data/site";
+
+const upstreamFirst = projects.filter((p) => p.group === "upstream-first");
+const hosted = projects.filter((p) => p.group === "hosted");
 
 // Founder names come from the member cards, so the hero never drifts from them.
 const founders = members.map((member) =>
@@ -36,42 +40,48 @@ const founders = members.map((member) =>
     </div>
   </section>
 
+  <PageSection
+    id="projects"
+    title="Projects"
+    lead="OGC focuses on the foundational layers of the Linux gaming stack. We host shared components, agreed upon by the members, for all to use."
+  >
+    <div class="project-group">
+      <h3 class="project-group-title">Upstream first</h3>
+      <p class="project-group-intro">
+        Changes go to the upstream project first. While they're in review,
+        we carry them in our builds so users get them early.{" "}
+        <a href="/governance#upstream-first">How Upstream First works</a>
+      </p>
+      <div class="project-grid">
+        {upstreamFirst.map((project) => (
+          <ProjectCard {...project} />
+        ))}
+      </div>
+    </div>
+
+    <div class="project-group">
+      <h3 class="project-group-title">Hosted by OGC</h3>
+      <p class="project-group-intro">
+        Independent projects we nurture, and member projects hosted with us.
+      </p>
+      <div class="project-grid">
+        {hosted.map((project) => (
+          <ProjectCard {...project} />
+        ))}
+      </div>
+    </div>
+
+    <p class="section-link">
+      <a href="https://github.com/orgs/OpenGamingCollective/repositories" target="_blank" rel="noopener noreferrer">All repositories on GitHub ↗</a>
+    </p>
+  </PageSection>
+
   <PageSection id="members" title="Founding Members">
     <div class="member-rows">
       {members.map((member) => (
         <MemberCard {...member} />
       ))}
       <MemberCard {...partners} isPartner={true} />
-    </div>
-  </PageSection>
-
-  <PageSection
-    id="projects"
-    title="Shared Technical Pillars"
-    lead='OGC focuses on the foundational layers of the Linux gaming stack. We host shared components, agreed upon by the members, for all to use, with an "Upstream First" philosophy.'
-  >
-    <div class="section-stack text-block">
-      <p><strong>Some of the projects we have in mind:</strong></p>
-      <ul class="custom-list">
-        <li>
-          <a href="https://github.com/OpenGamingCollective/linux" target="_blank" rel="noopener noreferrer">The OGC Kernel</a> — a shared gaming-focused kernel
-        </li>
-        <li>
-          A downstream fork of Gamescope that expands hardware support to more
-          devices
-        </li>
-      </ul>
-
-      <aside class="highlight-box">
-        <p>
-          <strong>"Upstream First"</strong> is a rigorous technical policy.
-          Any code produced or improved by OGC is intended to live in the
-          original source project (e.g., the official Mesa repository) rather
-          than being maintained as a permanent "patch" or "fork". This enables
-          rapid development while ensuring the long-term health of Linux
-          gaming.
-        </p>
-      </aside>
     </div>
   </PageSection>
 

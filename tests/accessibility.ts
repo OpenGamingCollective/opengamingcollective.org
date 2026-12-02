@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { test as base } from "@playwright/test";
+import { hrefForSource, listGovernanceSources } from "../src/lib/governance";
 
 type AxeFixture = {
   makeAxeBuilder: () => AxeBuilder;
@@ -7,8 +8,7 @@ type AxeFixture = {
 
 export const localURL = "http://localhost:8787";
 
-// Keep this list explicit because the site does not generate a sitemap.
-export const siteRoutes = ["/", "/governance/"] as const;
+export const siteRoutes = ["/", ...listGovernanceSources().map(hrefForSource)];
 
 export const test = base.extend<AxeFixture>({
   makeAxeBuilder: async ({ page }, use) => {

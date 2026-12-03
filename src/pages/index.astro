@@ -6,7 +6,8 @@ import PeopleTags from '../components/PeopleTags.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import DownloadCard from '../components/DownloadCard.astro';
 import PageSection from '../components/PageSection.astro';
-import { downloads, members, partners, projects } from "../data/site";
+import { downloads, founders, projects } from "../data/site";
+import { contributors, memberOrgs } from "../lib/collective";
 
 const upstreamFirst = projects.filter((p) => p.group === "upstream-first");
 const hosted = projects.filter((p) => p.group === "hosted");
@@ -26,10 +27,10 @@ const hosted = projects.filter((p) => p.group === "hosted");
       </p>
       <p class="hero-members">
         {"Founded by "}
-        {members.map((member, i) => (
+        {founders.map((founder, i) => (
           <>
-            <InlineContent segments={member.title} />
-            {i < members.length - 2 ? ", " : i === members.length - 2 ? " and " : "."}
+            <InlineContent segments={founder} />
+            {i < founders.length - 2 ? ", " : i === founders.length - 2 ? " and " : "."}
           </>
         ))}
       </p>
@@ -76,21 +77,16 @@ const hosted = projects.filter((p) => p.group === "hosted");
     <div class="subgroup">
       <h3 class="subgroup-title">Member Organizations</h3>
       <div class="member-rows">
-        {members.map((member) => (
+        {memberOrgs.map((member) => (
           <MemberCard {...member} />
         ))}
       </div>
     </div>
 
     <div class="subgroup">
-      <h3 class="subgroup-title">
-        <InlineContent segments={partners.title} />
-      </h3>
-      <p class="subgroup-intro">
-        <InlineContent segments={partners.statement} />
-      </p>
+      <h3 class="subgroup-title">Core Contributors</h3>
       <div class="member-list">
-        <PeopleTags people={partners.members} />
+        <PeopleTags people={contributors} />
       </div>
     </div>
   </PageSection>

@@ -23,24 +23,12 @@ Use Node 22.12.0 or newer.
 pnpm run build
 ```
 
-## Governance Content
+## External Content
 
-The `/governance` pages are built directly from the Markdown files in
-[organization-governance](https://github.com/OpenGamingCollective/organization-governance)
-(every `.md` except the root `README.md`), one page per document.
+The build reads two sibling clones:
 
-Locally, the build reads a sibling clone at `../organization-governance`
-(whatever branch it has checked out). Point it elsewhere with:
-
-```bash
-GOVERNANCE_DIR=/path/to/organization-governance pnpm dev
-```
-
-In CI, the deploy workflow checks out that repo's `main` into
-`.external/organization-governance`. The site redeploys whenever governance or
-infra pushes to `main`: their `notify-website` workflow sends a
-`repository_dispatch` (`upstream-content-updated`) using the
-`WEBSITE_DISPATCH_TOKEN` secret.
+- `../organization-governance`: the `/governance` pages (override with `GOVERNANCE_DIR`)
+- `../infra`: the Collective section, via `nix-instantiate` (override with `INFRA_DIR`; needs Nix)
 
 ## Analytics (Plausible)
 

@@ -15,11 +15,13 @@ const { title, statement, members } = Astro.props;
     <InlineContent segments={title} />
   </h4>
   <div class="member-body">
-    <p class="statement">
-      <InlineContent segments={statement} />
-    </p>
+    {statement.length > 0 && (
+      <p class="statement">
+        <InlineContent segments={statement} />
+      </p>
+    )}
     <div class="member-list">
-      <span class="list-label">Represented by</span>
+      <span class="list-label">Members</span>
       <PeopleTags people={members} />
     </div>
   </div>

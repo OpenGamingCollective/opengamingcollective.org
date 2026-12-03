@@ -552,11 +552,11 @@ code {
   opacity: 0.7;
 }
 
-.member-tag:hover svg {
+a.member-tag:hover svg {
   opacity: 1;
 }
 
-.member-tag:hover {
+a.member-tag:hover {
   background: var(--accent);
   border-color: var(--accent);
   color: var(--btn-text) !important;

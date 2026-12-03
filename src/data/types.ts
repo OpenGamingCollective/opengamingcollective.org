@@ -5,7 +5,7 @@ export type InlineSegment =
 
 export interface PersonLink {
   name: string;
-  url: string;
+  url?: string;
 }
 
 export interface MemberGroup {

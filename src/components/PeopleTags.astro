@@ -7,6 +7,7 @@ interface Props {
 const { people } = Astro.props;
 ---
 {people.map((person) => {
+  if (!person.url) return <span class="member-tag">{person.name}</span>;
   const onGitHub = person.url.includes("github.com");
   return (
     <a

@@ -1,7 +1,7 @@
 ---
 import { Image } from "astro:assets";
-import PostTags from "./PostTags.astro";
-import { formatDate, type Post } from "../lib/blog";
+import PostMeta from "./PostMeta.astro";
+import { formatDate, postHref, type Post } from "../lib/blog";
 
 interface Props {
   post: Post;
@@ -23,11 +23,8 @@ const { post, heading: Heading = "h3", wide = false, compact = false } = Astro.p
   )}
   <div class="post-card-body">
     <time class="post-card-date" datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
-    <Heading class="post-card-title"><a href={`/blog/${post.id}/`}>{post.data.title}</a></Heading>
+    <Heading class="post-card-title"><a href={postHref(post.id)}>{post.data.title}</a></Heading>
     <p>{post.data.description}</p>
-    <div class="post-row-meta">
-      <span>By {post.data.authors.join(", ")}</span>
-      <PostTags tags={post.data.tags} />
-    </div>
+    <PostMeta post={post} />
   </div>
 </article>

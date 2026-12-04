@@ -19,11 +19,14 @@ export const POSTS_PATTERN = "*/index.md";
 export const GUIDES_PATTERN = "*/*.md";
 export const GUIDE_INFO_PATTERN = "*/_guide.yml";
 
+export const postHref = (id: string) => `/blog/${id}/`;
+export const guidePageHref = (id: string) => `/guides/${id}/`;
+
 export const listBlogRoutes = () => [
   "/blog/",
-  ...globSync(POSTS_PATTERN, { cwd: postsDir }).map((source) => `/blog/${pageId(source)}/`),
+  ...globSync(POSTS_PATTERN, { cwd: postsDir }).map((source) => postHref(pageId(source))),
   "/guides/",
-  ...globSync(GUIDES_PATTERN, { cwd: guidesDir }).map((source) => `/guides/${pageId(source)}/`),
+  ...globSync(GUIDES_PATTERN, { cwd: guidesDir }).map((source) => guidePageHref(pageId(source))),
 ];
 
 export const guideOf = (page: GuidePage) => page.id.split("/")[0];

@@ -491,12 +491,19 @@ code {
   line-height: 1.65;
 }
 
+.member-orgs {
+  columns: 2;
+  column-gap: var(--space-5);
+}
+
 .member-row {
-  display: grid;
-  grid-template-columns: 13rem 1fr;
-  gap: var(--space-4);
-  padding-block: var(--space-4);
+  break-inside: avoid;
+  padding-block: var(--space-2);
   border-bottom: 1px solid var(--border);
+}
+
+.member-row .member-name {
+  margin-bottom: 0.5rem;
 }
 
 .member-name {
@@ -540,13 +547,6 @@ code {
   flex-wrap: wrap;
   gap: 0.5rem;
   align-items: center;
-}
-
-.list-label {
-  font-size: 0.8rem;
-  font-weight: 500;
-  color: var(--text-muted);
-  margin-right: 0.25rem;
 }
 
 .member-tag {
@@ -1129,10 +1129,8 @@ a.member-tag:hover {
     grid-template-columns: 1fr;
   }
 
-  .member-row {
-    grid-template-columns: 1fr;
-    gap: var(--space-1);
-    padding-block: var(--space-3);
+  .member-orgs {
+    columns: 1;
   }
 
   .card {

@@ -13,10 +13,7 @@ const { title, members } = Astro.props;
   <h4 class="member-name">
     <InlineContent segments={title} />
   </h4>
-  <div class="member-body">
-    <div class="member-list">
-      <span class="list-label">Members</span>
-      <PeopleTags people={members} />
-    </div>
+  <div class="member-list">
+    <PeopleTags people={members} />
   </div>
 </article>

@@ -1,0 +1,30 @@
+---
+import { Image } from "astro:assets";
+import PostTags from "./PostTags.astro";
+import { formatDate, type Post } from "../lib/blog";
+
+interface Props {
+  posts: Post[];
+  heading?: "h2" | "h3";
+  columns?: boolean;
+}
+const { posts, heading: Heading = "h2", columns = false } = Astro.props;
+---
+<ol class:list={["post-list", { "post-list-columns": columns }]}>
+  {posts.map((post) => (
+    <li class="post-row">
+      <div class="post-row-body">
+        {post.data.cover && (
+          <Image class="post-row-thumb" src={post.data.cover} alt="" widths={[160, 320]} sizes="80px" />
+        )}
+        <time class="post-row-date" datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+        <Heading class="post-row-title"><a href={`/blog/${post.id}/`}>{post.data.title}</a></Heading>
+        <p>{post.data.description}</p>
+        <div class="post-row-meta">
+          <span>By {post.data.authors.join(", ")}</span>
+          <PostTags tags={post.data.tags} />
+        </div>
+      </div>
+    </li>
+  ))}
+</ol>

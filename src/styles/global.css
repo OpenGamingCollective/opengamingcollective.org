@@ -514,7 +514,8 @@ code {
   text-wrap: balance;
 }
 
-:is(.member-name, .hero-members) a {
+:is(.member-name, .hero-members) a,
+a.post-author {
   color: var(--text);
   text-decoration: underline;
   text-decoration-thickness: 1px;
@@ -532,7 +533,8 @@ code {
   color: var(--text-muted);
 }
 
-:is(.member-name, .hero-members) a:hover {
+:is(.member-name, .hero-members) a:hover,
+a.post-author:hover {
   opacity: 1;
   color: var(--accent);
   text-decoration-color: var(--accent);
@@ -1250,6 +1252,53 @@ a.member-tag:hover {
   color: var(--text-muted);
 }
 
+.post-authors {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.post-author {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.post-author-item,
+.post-author-lead {
+  white-space: nowrap;
+}
+
+.post-byline .post-author-item {
+  white-space: normal;
+}
+
+.post-row-meta .post-author {
+  display: inline-block;
+  max-width: 14em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: bottom;
+}
+
+.post-authors-more,
+.post-authors-word {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+a.post-author {
+  position: relative;
+  z-index: 1;
+}
+
+.post-author-avatar {
+  display: inline-block;
+  width: 1.6em;
+  height: 1.6em;
+  margin-right: 0.35em;
+  vertical-align: middle;
+  border-radius: 50%;
+}
+
 .post-tags {
   display: flex;
   flex-wrap: wrap;
@@ -1622,7 +1671,7 @@ a.member-tag:hover {
 
 @media (max-width: 768px) {
   .post-list-columns {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

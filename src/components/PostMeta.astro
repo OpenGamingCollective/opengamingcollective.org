@@ -1,14 +1,19 @@
 ---
+import AuthorList from "./AuthorList.astro";
 import PostTags from "./PostTags.astro";
 import type { Post } from "../lib/blog";
 
 interface Props {
   post: Post;
   class?: string;
+  full?: boolean;
 }
-const { post, class: className = "post-row-meta" } = Astro.props;
+const { post, class: className = "post-row-meta", full = false } = Astro.props;
+const { authors } = post.data;
 ---
 <div class={className}>
-  <span>By {post.data.authors.join(", ")}</span>
+  <span class="post-authors">
+    <AuthorList people={authors} lead="By" all={full} />
+  </span>
   <PostTags tags={post.data.tags} />
 </div>

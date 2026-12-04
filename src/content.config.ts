@@ -11,6 +11,8 @@ const governance = defineCollection({
   }),
 });
 
+const author = z.strictObject({ name: z.string(), github: z.string().optional() });
+
 const posts = defineCollection({
   loader: glob({
     base: postsDir,
@@ -23,7 +25,7 @@ const posts = defineCollection({
         title: z.string(),
         description: z.string(),
         date: z.coerce.date(),
-        authors: z.array(z.string()).nonempty(),
+        authors: z.array(author).nonempty(),
         tags: z.array(z.string()).nonempty(),
         featured: z.boolean().default(false),
         cover: image().optional(),

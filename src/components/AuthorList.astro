@@ -1,0 +1,51 @@
+---
+import { Image } from "astro:assets";
+import type { Author } from "../lib/blog";
+
+interface Props {
+  people: Author[];
+  lead: string;
+  all?: boolean;
+}
+const { people, lead, all = false } = Astro.props;
+const shown = all || people.length <= 3 ? people : people.slice(0, 2);
+const hidden = people.length - shown.length;
+const splitName = (name: string) => {
+  const i = name.indexOf(" ");
+  return i < 0 ? [name, ""] : [name.slice(0, i), name.slice(i)];
+};
+---
+{shown.map((person, i) => (
+  <>
+    {i > 0 && " "}
+    <span class="post-author-item">
+      {i === 0 && <span class="post-authors-word">{lead} </span>}
+      {person.github ? (
+        <a
+          class="post-author"
+          href={`https://github.com/${person.github}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${person.name} on GitHub`}
+          title={person.name}
+        >
+          <span class="post-author-lead">
+            <Image
+              class="post-author-avatar"
+              src={`https://avatars.githubusercontent.com/${person.github}?s=96`}
+              alt=""
+              width={48}
+              height={48}
+            />
+            {splitName(person.name)[0]}
+          </span>
+          {splitName(person.name)[1]}
+        </a>
+      ) : (
+        <span class="post-author" title={person.name}>{person.name}</span>
+      )}
+      {i < shown.length - 1 && ","}
+      {i === shown.length - 1 && hidden > 0 && <span class="post-authors-more"> +{hidden} more</span>}
+    </span>
+  </>
+))}

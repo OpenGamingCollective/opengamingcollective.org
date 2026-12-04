@@ -32,7 +32,7 @@ const related = posts
       <time class="post-date" datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
       <h1>{post.data.title}</h1>
       <p class="post-standfirst">{post.data.description}</p>
-      <PostMeta post={post} class="post-byline" />
+      <PostMeta post={post} class="post-byline" full />
     </header>
     <div class="markdown-content">
       <Content />

@@ -8,13 +8,19 @@ import DownloadCard from '../components/DownloadCard.astro';
 import PageSection from '../components/PageSection.astro';
 import { downloads, founders, projects } from "../data/site";
 import { contributors, memberOrgs } from "../lib/collective";
+import PostCard from "../components/PostCard.astro";
 import PostList from "../components/PostList.astro";
+import GuideCard from "../components/GuideCard.astro";
+import { latestGuide, listGuides } from "../lib/guides";
 import { sortPosts } from "../lib/blog";
 import { getCollection } from "astro:content";
 
 const upstreamFirst = projects.filter((p) => p.group === "upstream-first");
 const hosted = projects.filter((p) => p.group === "hosted");
-const latestPosts = sortPosts(await getCollection("posts")).slice(0, 3);
+const posts = sortPosts(await getCollection("posts"));
+const featuredPost = posts.find((post) => post.data.featured);
+const recentPosts = posts.filter((post) => post !== featuredPost).slice(0, 4);
+const guide = latestGuide(await listGuides());
 
 ---
 
@@ -77,6 +83,21 @@ const latestPosts = sortPosts(await getCollection("posts")).slice(0, 3);
     </p>
   </PageSection>
 
+  {posts.length > 0 && (
+    <PageSection id="blog" title="Blog">
+      {featuredPost && <PostCard post={featuredPost} heading="h3" wide />}
+      {recentPosts.length > 0 && <PostList posts={recentPosts} heading="h3" columns />}
+      <p class="section-link"><a href="/blog/">All blog posts</a></p>
+    </PageSection>
+  )}
+
+  {guide && (
+    <PageSection id="guides" title="Guides">
+      <GuideCard guide={guide} heading="h3" />
+      <p class="section-link"><a href="/guides/">All guides</a></p>
+    </PageSection>
+  )}
+
   <PageSection
     id="downloads"
     title="Get an OGC-powered OS"
@@ -91,15 +112,6 @@ const latestPosts = sortPosts(await getCollection("posts")).slice(0, 3);
       <strong>Looking for a bootable USB solution?</strong> We don't have a recommended unified bootable USB creator yet, but <a href="https://github.com/FyraLabs/moonshot" target="_blank" rel="noopener noreferrer">Moonshot</a> by Fyra Labs is planned to fill this role in the future.
     </p>
   </PageSection>
-
-  {latestPosts.length > 0 && (
-    <PageSection id="blog" title="From the blog">
-      <PostList posts={latestPosts} heading="h3" />
-      <p class="section-link">
-        <a href="/blog/">Read the blog</a> or <a href="/guides/">browse the guides</a>.
-      </p>
-    </PageSection>
-  )}
 
   <PageSection id="members" title="The Collective">
     <div class="subgroup">

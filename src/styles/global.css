@@ -1332,7 +1332,7 @@ a.member-tag:hover {
   background: var(--card-bg);
 }
 
-.guide h2 {
+.guide-title {
   margin-bottom: var(--space-1);
 }
 

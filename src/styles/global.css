@@ -22,6 +22,7 @@
   --border: light-dark(#e5e7eb, #1e1e2e);
   --btn-text: light-dark(#ffffff, #000000);
   --tag-bg: light-dark(#e2e8f0, #28283a);
+  --track: light-dark(#b7bfcc, #3a3a52);
   --radius-sm: 0.5rem;
   --radius-md: 0.75rem;
   --radius-lg: 1.25rem;
@@ -1266,6 +1267,181 @@ a.member-tag:hover {
   color: var(--text-muted);
 }
 
+.docs-nav .docs-steps {
+  border-left: 0;
+  counter-reset: step;
+}
+
+.docs-steps li {
+  position: relative;
+  padding-left: 2.25rem;
+  counter-increment: step;
+}
+
+.docs-steps li::before {
+  content: counter(step);
+  position: absolute;
+  z-index: 1;
+  top: 0.35rem;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1.5px solid var(--track);
+  border-radius: 50%;
+  background: var(--bg);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.docs-steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 1.85rem;
+  bottom: -0.35rem;
+  left: calc(0.75rem - 0.75px);
+  width: 1.5px;
+  background: var(--track);
+}
+
+.docs-steps li.is-done::before {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.docs-steps li.is-done::after {
+  background: var(--accent);
+}
+
+.docs-steps li:has(a[aria-current="page"])::before {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--btn-text);
+}
+
+.docs-nav .docs-steps a {
+  margin-left: 0;
+  padding: 0.45rem 0;
+  border-left: 0;
+}
+
+.guide-list {
+  list-style: none;
+  display: grid;
+  gap: var(--space-4);
+}
+
+.guide {
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card-bg);
+}
+
+.guide h2 {
+  margin-bottom: var(--space-1);
+}
+
+.guide h2 a {
+  color: var(--text);
+}
+
+.guide h2 a:hover {
+  opacity: 1;
+  color: var(--accent);
+}
+
+.guide-description {
+  color: var(--text-muted);
+  margin-bottom: var(--space-3);
+}
+
+.guide-steps {
+  list-style: none;
+  counter-reset: step;
+  margin-bottom: var(--space-4);
+}
+
+.guide-steps li::before {
+  background: var(--card-bg);
+}
+
+.guide-steps a {
+  display: inline-block;
+  padding: 0.45rem 0;
+  color: var(--text);
+  font-weight: 500;
+}
+
+@media (max-width: 600px) {
+  .guide {
+    padding: var(--space-3);
+  }
+}
+
+.pager {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  max-width: 72ch;
+  margin-top: var(--space-5);
+}
+
+.pager a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--card-bg);
+  color: var(--text);
+  transition: border-color 0.2s ease;
+}
+
+.pager a:hover {
+  opacity: 1;
+  border-color: var(--accent);
+}
+
+.pager span {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.pager-next {
+  grid-column: 2;
+  text-align: right;
+}
+
+@media (max-width: 480px) {
+  .pager {
+    grid-template-columns: 1fr;
+  }
+
+  .pager-next {
+    grid-column: 1;
+  }
+}
+
+.docs-nav .docs-nav-label a {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: inherit;
+  font-weight: inherit;
+  color: var(--text);
+}
+
+.docs-nav .docs-nav-label a:hover,
+.docs-nav .docs-nav-label a[aria-current="page"] {
+  color: var(--accent);
+}
+
 .post-related {
   margin-top: var(--space-5);
 }
@@ -1441,6 +1617,68 @@ a.member-tag:hover {
   .post-card-compact:has(.post-card-cover) {
     grid-template-columns: 6rem minmax(0, 1fr);
   }
+}
+
+.guide {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  grid-template-areas:
+    "title steps"
+    "description steps"
+    "updated steps"
+    "start steps";
+  grid-template-rows: auto auto auto 1fr;
+  column-gap: var(--space-5);
+}
+
+.guide h2 {
+  grid-area: title;
+}
+
+.guide-description {
+  grid-area: description;
+}
+
+.guide .btn {
+  grid-area: start;
+  align-self: end;
+  justify-self: start;
+}
+
+.guide-steps {
+  grid-area: steps;
+  align-self: center;
+  margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+  .guide {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "title"
+      "description"
+      "updated"
+      "steps"
+      "start";
+    grid-template-rows: auto;
+  }
+
+  .guide-steps {
+    margin-bottom: var(--space-4);
+  }
+}
+
+.guide-updated {
+  grid-area: updated;
+  margin-bottom: var(--space-3);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.guide-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem var(--space-3);
 }
 
 .markdown-content img {

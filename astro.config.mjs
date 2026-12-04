@@ -2,6 +2,11 @@ import { defineConfig } from "astro/config";
 
 export default defineConfig({
   site: "https://opengamingcollective.org",
+  markdown: {
+    shikiConfig: {
+      theme: "github-dark-default",
+    },
+  },
   devToolbar: {
     enabled: false,
   },

@@ -1,0 +1,76 @@
+---
+import DocsPage from "../../components/DocsPage.astro";
+import { getCollection, render } from "astro:content";
+import { formatDate, guideOf, isOverview, lastUpdatedOf, sortGuidePages, type GuidePage } from "../../lib/blog";
+
+export async function getStaticPaths() {
+  const pages = await getCollection("guides");
+  return pages.map((page) => ({
+    params: { slug: page.id },
+    props: { page },
+  }));
+}
+
+const { page } = Astro.props as { page: GuidePage };
+const { Content, headings } = await render(page);
+
+const pages = sortGuidePages(await getCollection("guides", (p) => guideOf(p) === guideOf(page)));
+const overview = pages[0];
+if (!isOverview(overview)) {
+  throw new Error(`guides/${guideOf(page)} has no README.md`);
+}
+
+const hrefOf = (p: GuidePage) => `/guides/${p.id}/`;
+const titleOf = (p: GuidePage) => (isOverview(p) ? "Overview" : p.data.title);
+const index = pages.findIndex((p) => p.id === page.id);
+const previous = pages[index - 1];
+const next = pages[index + 1];
+const updated = lastUpdatedOf(page);
+---
+
+<DocsPage
+  title={isOverview(page)
+    ? `${page.data.title} | Open Gaming Collective`
+    : `${page.data.title} | ${overview.data.title} | Open Gaming Collective`}
+  description={overview.data.description}
+  navLabel={`${overview.data.title} guide`}
+  sections={[
+    {
+      label: overview.data.title,
+      href: hrefOf(overview),
+      steps: true,
+      links: pages.slice(1).map((p) => ({ href: hrefOf(p), title: p.data.title })),
+    },
+  ]}
+  current={hrefOf(page)}
+  headings={headings}
+>
+  <p class="docs-meta guide-meta">
+    <a href="/guides/">All guides</a>
+    {updated && (
+      <span>
+        Last updated <time datetime={updated.toISOString()}>{formatDate(updated)}</time>
+      </span>
+    )}
+  </p>
+  <div class="markdown-content">
+    <h1>{page.data.title}</h1>
+    <Content />
+  </div>
+  {(previous || next) && (
+    <nav class="pager" aria-label="Guide pages">
+      {previous && (
+        <a class="pager-previous" href={hrefOf(previous)} rel="prev">
+          <span>Previous</span>
+          {titleOf(previous)}
+        </a>
+      )}
+      {next && (
+        <a class="pager-next" href={hrefOf(next)} rel="next">
+          <span>Next</span>
+          {titleOf(next)}
+        </a>
+      )}
+    </nav>
+  )}
+</DocsPage>

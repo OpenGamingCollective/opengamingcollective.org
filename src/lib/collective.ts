@@ -22,9 +22,6 @@ interface InfraCollective {
   contributors: InfraPerson[];
 }
 
-const byName = (a: { name: string }, b: { name: string }) =>
-  a.name.localeCompare(b.name, "en", { sensitivity: "base" });
-
 const toPerson = (p: InfraPerson): PersonLink => ({
   name: p.name,
   url: p.github ? `https://github.com/${p.github}` : undefined,
@@ -47,12 +44,10 @@ const load = (): InfraCollective =>
 
 const data = load();
 
-const orgs = [...data.orgs].sort(byName);
-
-export const memberOrgs: MemberGroup[] = orgs.map((org) => ({
+export const memberOrgs: MemberGroup[] = data.orgs.map((org) => ({
   title: toTitle(org),
   statement: org.statement ? [{ type: "text", text: org.statement }] : [],
-  members: [...org.members].sort(byName).map(toPerson),
+  members: org.members.map(toPerson),
 }));
 
-export const contributors: PersonLink[] = [...data.contributors].sort(byName).map(toPerson);
+export const contributors: PersonLink[] = data.contributors.map(toPerson);

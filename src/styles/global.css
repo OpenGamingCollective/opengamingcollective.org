@@ -675,6 +675,30 @@ a.member-tag:hover {
   font-size: 0.95rem;
 }
 
+.section-link a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.2s ease;
+}
+
+.section-link a:hover {
+  opacity: 1;
+  text-decoration-color: var(--accent);
+}
+
+.section-link a:not([target="_blank"])::after {
+  content: "→" / "";
+  display: inline-block;
+  margin-left: 0.3em;
+  transition: transform 0.2s ease;
+}
+
+.section-link a:hover::after {
+  transform: translateX(3px);
+}
+
 .section-note {
   margin-top: var(--space-4);
   font-size: 0.95rem;

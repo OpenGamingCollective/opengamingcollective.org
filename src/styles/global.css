@@ -130,13 +130,15 @@ body {
 }
 
 .site-header nav {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-areas: "logo links end";
   align-items: center;
-  gap: var(--space-4);
+  column-gap: var(--space-4);
 }
 
 .logo {
+  grid-area: logo;
   flex: none;
   width: 44px;
   height: 44px;
@@ -155,9 +157,24 @@ body {
 }
 
 .nav-end {
+  grid-area: end;
+  justify-self: end;
   display: flex;
   align-items: center;
-  gap: var(--space-4);
+  gap: 0.25rem;
+}
+
+.nav-icons {
+  display: flex;
+  align-items: center;
+  gap: 0.1rem;
+}
+
+.nav-divider {
+  width: 1px;
+  height: 1.25rem;
+  margin-inline: 0.5rem;
+  background: var(--border);
 }
 
 .icon-btn {
@@ -181,19 +198,6 @@ body {
   opacity: 1;
   color: var(--text);
   background: var(--tag-bg);
-}
-
-.nav-icons {
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
-}
-
-.nav-divider {
-  width: 1px;
-  height: 1.25rem;
-  margin-inline: 0.5rem;
-  background: var(--border);
 }
 
 .icon-btn:focus-visible {
@@ -243,14 +247,21 @@ body {
 }
 
 .nav-links {
-  order: -1;
+  grid-area: links;
+  align-self: stretch;
   display: flex;
   gap: 1.75rem;
   list-style: none;
-  align-items: center;
+}
+
+.nav-links li {
+  display: flex;
 }
 
 .nav-links a {
+  position: relative;
+  display: flex;
+  align-items: center;
   color: var(--text-muted);
   font-size: 0.95rem;
   font-weight: 500;
@@ -258,9 +269,19 @@ body {
 }
 
 .nav-links a:hover,
-.nav-links a:focus-visible {
+.nav-links a:focus-visible,
+.nav-links .is-current {
   opacity: 1;
   color: var(--text);
+}
+
+.nav-links .is-current::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: calc(-0.75rem - 1px);
+  height: 2px;
+  background: var(--accent);
 }
 
 h1 {
@@ -1023,56 +1044,20 @@ a.member-tag:hover {
   font-weight: 700;
 }
 
-/* Equal side columns keep the links truly centred. */
-@media (min-width: 769px) {
-  .site-header nav {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-  }
-
-  .nav-end {
-    display: contents;
-  }
-
-  .nav-links {
-    grid-column: 2;
-    grid-row: 1;
-  }
-
-  .nav-icons {
-    grid-column: 3;
-    grid-row: 1;
-    justify-self: end;
-  }
-}
-
-@media (min-width: 769px) and (max-width: 1000px) {
-  .nav-links {
-    gap: 1.1rem;
-  }
-}
-
-@media (max-width: 768px) {
-  html {
-    scroll-padding-top: 80px;
-  }
-
+@media (max-width: 900px) {
   .site-header {
     padding: 0.5rem 0;
   }
 
   .site-header nav {
-    flex-wrap: wrap;
-    gap: 0;
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+      "logo end"
+      "links links";
   }
 
   .nav-end {
-    display: contents;
-  }
-
-  .nav-icons {
-    margin-left: auto;
-    margin-right: 0.25rem;
+    justify-self: end;
   }
 
   .menu-toggle {
@@ -1085,12 +1070,14 @@ a.member-tag:hover {
   }
 
   .nav-links {
-    order: 1;
-    width: 100%;
+    justify-self: stretch;
     flex-direction: column;
-    align-items: stretch;
     gap: 0;
     padding-top: 0.5rem;
+  }
+
+  .nav-links li {
+    display: block;
   }
 
   .nav-links a {
@@ -1099,9 +1086,24 @@ a.member-tag:hover {
     border-top: 1px solid var(--border);
   }
 
+  .nav-links .is-current {
+    color: var(--accent);
+  }
+
+  .nav-links .is-current::after {
+    content: none;
+  }
+
   /* Without JS the links stay visible. */
   .js .site-header:not(.menu-open) .nav-links {
     display: none;
+  }
+
+}
+
+@media (max-width: 768px) {
+  html {
+    scroll-padding-top: 80px;
   }
 
   .member-grid,
@@ -1487,6 +1489,24 @@ a.member-tag:hover {
 .docs-nav .docs-nav-label a:hover,
 .docs-nav .docs-nav-label a[aria-current="page"] {
   color: var(--accent);
+}
+
+@media (min-width: 901px) {
+  .nav-icons .icon-btn {
+    width: 2.25rem;
+    height: 2.25rem;
+    color: color-mix(in srgb, var(--text-muted) 80%, transparent);
+  }
+
+  .nav-icons .icon-btn svg {
+    width: 1.05rem;
+    height: 1.05rem;
+  }
+
+  .nav-icons .icon-btn:hover,
+  .nav-icons .icon-btn:focus-visible {
+    color: var(--text);
+  }
 }
 
 .post-related {

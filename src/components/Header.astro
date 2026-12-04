@@ -1,5 +1,8 @@
 ---
 import ThemeToggle from "./ThemeToggle.astro";
+
+const path = Astro.url.pathname;
+const section = ["blog", "guides", "governance"].find((s) => path.startsWith(`/${s}`));
 ---
 
 <header class="site-header">
@@ -58,14 +61,15 @@ import ThemeToggle from "./ThemeToggle.astro";
           <path class="icon-x" d="M6 6l12 12M18 6L6 18" />
         </svg>
       </button>
-
-      <ul class="nav-links" id="nav-links">
-        <li><a href="/#projects">Projects</a></li>
-        <li><a href="/#members">Collective</a></li>
-        <li><a href="/#downloads">Downloads</a></li>
-        <li><a href="/governance">Governance</a></li>
-      </ul>
     </div>
+
+    <ul class="nav-links" id="nav-links">
+      <li><a href="/#projects">Projects</a></li>
+      <li><a href="/#downloads">Downloads</a></li>
+      <li><a href="/blog" class:list={{ "is-current": section === "blog" }}>Blog</a></li>
+      <li><a href="/guides" class:list={{ "is-current": section === "guides" }}>Guides</a></li>
+      <li><a href="/governance" class:list={{ "is-current": section === "governance" }}>Governance</a></li>
+    </ul>
   </nav>
 </header>
 

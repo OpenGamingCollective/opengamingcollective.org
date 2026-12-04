@@ -1,0 +1,14 @@
+---
+import PostTags from "./PostTags.astro";
+import type { Post } from "../lib/blog";
+
+interface Props {
+  post: Post;
+  class?: string;
+}
+const { post, class: className = "post-row-meta" } = Astro.props;
+---
+<div class={className}>
+  <span>By {post.data.authors.join(", ")}</span>
+  <PostTags tags={post.data.tags} />
+</div>

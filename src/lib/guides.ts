@@ -1,5 +1,5 @@
 import { getCollection } from "astro:content";
-import { guideLastUpdatedOf, guideOf, sortGuidePages } from "./blog";
+import { guideLastUpdatedOf, guideOf, guidePageHref, sortGuidePages } from "./blog";
 
 export const listGuides = async () => {
   const pages = await getCollection("guides");
@@ -9,7 +9,7 @@ export const listGuides = async () => {
       description: guide.data.description,
       updated: guideLastUpdatedOf(guide.id),
       steps: sortGuidePages(pages.filter((p) => guideOf(p) === guide.id)).map((p) => ({
-        href: `/guides/${p.id}/`,
+        href: guidePageHref(p.id),
         title: p.data.title,
       })),
     }))

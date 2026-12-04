@@ -1,7 +1,7 @@
 ---
 import DocsPage from "../../components/DocsPage.astro";
 import { getCollection, getEntry, render } from "astro:content";
-import { formatDate, guideOf, lastUpdatedOf, sortGuidePages, type GuidePage } from "../../lib/blog";
+import { formatDate, guideOf, guidePageHref, lastUpdatedOf, sortGuidePages, type GuidePage } from "../../lib/blog";
 
 export async function getStaticPaths() {
   const pages = await getCollection("guides");
@@ -21,7 +21,6 @@ if (!guide) {
 }
 const { name, description } = guide.data;
 
-const hrefOf = (p: GuidePage) => `/guides/${p.id}/`;
 const index = pages.findIndex((p) => p.id === page.id);
 const previous = pages[index - 1];
 const next = pages[index + 1];
@@ -36,10 +35,10 @@ const updated = lastUpdatedOf(page);
     {
       label: name,
       steps: true,
-      links: pages.map((p) => ({ href: hrefOf(p), title: p.data.title })),
+      links: pages.map((p) => ({ href: guidePageHref(p.id), title: p.data.title })),
     },
   ]}
-  current={hrefOf(page)}
+  current={guidePageHref(page.id)}
   headings={headings}
 >
   <p class="docs-meta guide-meta">
@@ -57,13 +56,13 @@ const updated = lastUpdatedOf(page);
   {(previous || next) && (
     <nav class="pager" aria-label="Guide pages">
       {previous && (
-        <a class="pager-previous" href={hrefOf(previous)} rel="prev">
+        <a class="pager-previous" href={guidePageHref(previous.id)} rel="prev">
           <span>Previous</span>
           {previous.data.title}
         </a>
       )}
       {next && (
-        <a class="pager-next" href={hrefOf(next)} rel="next">
+        <a class="pager-next" href={guidePageHref(next.id)} rel="next">
           <span>Next</span>
           {next.data.title}
         </a>

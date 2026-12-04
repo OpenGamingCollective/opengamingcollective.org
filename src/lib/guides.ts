@@ -17,3 +17,9 @@ export const listGuides = async () => {
 };
 
 export type Guide = Awaited<ReturnType<typeof listGuides>>[number];
+
+export const latestGuide = (guides: Guide[]) =>
+  guides.reduce<Guide | undefined>(
+    (latest, guide) => (!latest || (guide.updated?.getTime() ?? 0) > (latest.updated?.getTime() ?? 0) ? guide : latest),
+    undefined,
+  );

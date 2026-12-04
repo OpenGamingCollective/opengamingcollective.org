@@ -1587,6 +1587,10 @@ a.member-tag:hover {
   }
 }
 
+.post-card-wide + .post-list {
+  margin-top: var(--space-2);
+}
+
 .post-list-columns {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

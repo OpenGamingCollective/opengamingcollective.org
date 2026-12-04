@@ -8,9 +8,13 @@ import DownloadCard from '../components/DownloadCard.astro';
 import PageSection from '../components/PageSection.astro';
 import { downloads, founders, projects } from "../data/site";
 import { contributors, memberOrgs } from "../lib/collective";
+import PostList from "../components/PostList.astro";
+import { sortPosts } from "../lib/blog";
+import { getCollection } from "astro:content";
 
 const upstreamFirst = projects.filter((p) => p.group === "upstream-first");
 const hosted = projects.filter((p) => p.group === "hosted");
+const latestPosts = sortPosts(await getCollection("posts")).slice(0, 3);
 
 ---
 
@@ -105,4 +109,13 @@ const hosted = projects.filter((p) => p.group === "hosted");
       <strong>Looking for a bootable USB solution?</strong> We don't have a recommended unified bootable USB creator yet, but <a href="https://github.com/FyraLabs/moonshot" target="_blank" rel="noopener noreferrer">Moonshot</a> by Fyra Labs is planned to fill this role in the future.
     </p>
   </PageSection>
+
+  {latestPosts.length > 0 && (
+    <PageSection id="blog" title="From the blog">
+      <PostList posts={latestPosts} heading="h3" />
+      <p class="section-link">
+        <a href="/blog/">Read the blog</a> or <a href="/guides/">browse the guides</a>.
+      </p>
+    </PageSection>
+  )}
 </Layout>

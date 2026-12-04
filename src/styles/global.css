@@ -682,6 +682,11 @@ a.member-tag:hover {
   margin-top: var(--space-4);
 }
 
+.docs-article {
+  justify-self: center;
+  width: min(100%, 72ch);
+}
+
 .docs-sidebar,
 .docs-toc {
   position: sticky;

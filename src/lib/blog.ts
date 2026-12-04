@@ -11,6 +11,7 @@ export const guidesDir = resolve(blogDir, "guides");
 
 export type Post = CollectionEntry<"posts">;
 export type GuidePage = CollectionEntry<"guides">;
+export type Author = Post["data"]["authors"][number];
 
 export const pageId = (source: string) =>
   source.replace(/\/index\.md$/, "").replace(/\.md$/, "").replace(/\/\d+-/, "/");

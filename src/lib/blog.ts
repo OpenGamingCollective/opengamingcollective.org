@@ -12,33 +12,24 @@ export const guidesDir = resolve(blogDir, "guides");
 export type Post = CollectionEntry<"posts">;
 export type GuidePage = CollectionEntry<"guides">;
 
-// hello-world/index.md -> "hello-world"
-export const postId = (source: string) => source.replace(/\/index\.md$/, "");
-
-// kernel-development/README.md -> "kernel-development",
-// kernel-development/02-building-and-testing.md -> "kernel-development/building-and-testing"
-export const guidePageId = (source: string) =>
-  source.replace(/\/README\.md$/, "").replace(/\.md$/, "").replace(/\/\d+-/, "/");
+export const pageId = (source: string) =>
+  source.replace(/\/index\.md$/, "").replace(/\.md$/, "").replace(/\/\d+-/, "/");
 
 export const POSTS_PATTERN = "*/index.md";
 export const GUIDES_PATTERN = "*/*.md";
+export const GUIDE_INFO_PATTERN = "*/_guide.yml";
 
 export const listBlogRoutes = () => [
   "/blog/",
-  ...globSync(POSTS_PATTERN, { cwd: postsDir }).map((source) => `/blog/${postId(source)}/`),
+  ...globSync(POSTS_PATTERN, { cwd: postsDir }).map((source) => `/blog/${pageId(source)}/`),
   "/guides/",
-  ...globSync(GUIDES_PATTERN, { cwd: guidesDir }).map((source) => `/guides/${guidePageId(source)}/`),
+  ...globSync(GUIDES_PATTERN, { cwd: guidesDir }).map((source) => `/guides/${pageId(source)}/`),
 ];
 
 export const guideOf = (page: GuidePage) => page.id.split("/")[0];
 
-export const isOverview = (page: GuidePage) => !page.id.includes("/");
-
-// The overview first, then the numbered pages in order.
 export const sortGuidePages = (pages: GuidePage[]) =>
-  [...pages].sort((a, b) =>
-    isOverview(a) ? -1 : isOverview(b) ? 1 : (a.filePath ?? "").localeCompare(b.filePath ?? "", "en", { numeric: true }),
-  );
+  [...pages].sort((a, b) => (a.filePath ?? "").localeCompare(b.filePath ?? "", "en", { numeric: true }));
 
 export const sortPosts = (posts: Post[]) =>
   [...posts].sort((a, b) => b.data.date.getTime() - a.data.date.getTime());

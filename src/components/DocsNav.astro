@@ -1,7 +1,6 @@
 ---
 export interface NavSection {
   label?: string;
-  href?: string;
   steps?: boolean;
   links: { href: string; title: string }[];
 }
@@ -19,13 +18,7 @@ const { label, sections, current } = Astro.props;
     const currentIndex = section.links.findIndex((link) => link.href === current);
     return (
       <div class="docs-nav-group">
-        {section.label && (
-          <p class="docs-nav-label">
-            {section.href
-              ? <a href={section.href} aria-current={section.href === current ? "page" : undefined}>{section.label}</a>
-              : section.label}
-          </p>
-        )}
+        {section.label && <p class="docs-nav-label">{section.label}</p>}
         <List class:list={{ "docs-steps": section.steps }}>
           {section.links.map((link, i) => (
             <li class:list={{ "is-done": section.steps && i < currentIndex }}>

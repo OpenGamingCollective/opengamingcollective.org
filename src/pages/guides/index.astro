@@ -1,25 +1,20 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import { getCollection } from "astro:content";
-import { formatDate, guideLastUpdatedOf, guideOf, isOverview, sortGuidePages } from "../../lib/blog";
+import { formatDate, guideLastUpdatedOf, guideOf, sortGuidePages } from "../../lib/blog";
 
 const pages = await getCollection("guides");
-const guides = pages
-  .filter(isOverview)
-  .map((overview) => {
-    if (!overview.data.description) {
-      throw new Error(`guides/${overview.id}/README.md has no description`);
-    }
-    return {
-      href: `/guides/${overview.id}/`,
-      title: overview.data.title,
-      description: overview.data.description,
-      updated: guideLastUpdatedOf(overview.id),
-      steps: sortGuidePages(pages.filter((p) => guideOf(p) === overview.id))
-        .slice(1)
-        .map((p) => ({ href: `/guides/${p.id}/`, title: p.data.title })),
-    };
-  })
+const guides = (await getCollection("guideInfo"))
+  .map((guide) => ({
+    title: guide.data.name,
+    description: guide.data.description,
+    updated: guideLastUpdatedOf(guide.id),
+    steps: sortGuidePages(pages.filter((p) => guideOf(p) === guide.id)).map((p) => ({
+      href: `/guides/${p.id}/`,
+      title: p.data.title,
+    })),
+  }))
+  .filter((guide) => guide.steps.length > 0)
   .sort((a, b) => a.title.localeCompare(b.title));
 ---
 
@@ -38,21 +33,19 @@ const guides = pages
     <ul class="guide-list">
       {guides.map((guide) => (
         <li class="guide">
-          <h2><a href={guide.href}>{guide.title}</a></h2>
+          <h2><a href={guide.steps[0].href}>{guide.title}</a></h2>
           <p class="guide-description">{guide.description}</p>
           {guide.updated && (
             <p class="guide-updated">
               Last updated <time datetime={guide.updated.toISOString()}>{formatDate(guide.updated)}</time>
             </p>
           )}
-          {guide.steps.length > 0 && (
-            <ol class="docs-steps guide-steps">
-              {guide.steps.map((step) => (
-                <li><a href={step.href}>{step.title}</a></li>
-              ))}
-            </ol>
-          )}
-          <a href={guide.href} class="btn btn-primary">Start the guide</a>
+          <ol class="docs-steps guide-steps">
+            {guide.steps.map((step) => (
+              <li><a href={step.href}>{step.title}</a></li>
+            ))}
+          </ol>
+          <a href={guide.steps[0].href} class="btn btn-primary">Start the guide</a>
         </li>
       ))}
     </ul>

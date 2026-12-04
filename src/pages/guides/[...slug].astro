@@ -1,7 +1,7 @@
 ---
 import DocsPage from "../../components/DocsPage.astro";
-import { getCollection, render } from "astro:content";
-import { formatDate, guideOf, isOverview, lastUpdatedOf, sortGuidePages, type GuidePage } from "../../lib/blog";
+import { getCollection, getEntry, render } from "astro:content";
+import { formatDate, guideOf, lastUpdatedOf, sortGuidePages, type GuidePage } from "../../lib/blog";
 
 export async function getStaticPaths() {
   const pages = await getCollection("guides");
@@ -15,13 +15,13 @@ const { page } = Astro.props as { page: GuidePage };
 const { Content, headings } = await render(page);
 
 const pages = sortGuidePages(await getCollection("guides", (p) => guideOf(p) === guideOf(page)));
-const overview = pages[0];
-if (!isOverview(overview)) {
-  throw new Error(`guides/${guideOf(page)} has no README.md`);
+const guide = await getEntry("guideInfo", guideOf(page));
+if (!guide) {
+  throw new Error(`guides/${guideOf(page)} has no _guide.yml`);
 }
+const { name, description } = guide.data;
 
 const hrefOf = (p: GuidePage) => `/guides/${p.id}/`;
-const titleOf = (p: GuidePage) => (isOverview(p) ? "Overview" : p.data.title);
 const index = pages.findIndex((p) => p.id === page.id);
 const previous = pages[index - 1];
 const next = pages[index + 1];
@@ -29,17 +29,14 @@ const updated = lastUpdatedOf(page);
 ---
 
 <DocsPage
-  title={isOverview(page)
-    ? `${page.data.title} | Open Gaming Collective`
-    : `${page.data.title} | ${overview.data.title} | Open Gaming Collective`}
-  description={overview.data.description}
-  navLabel={`${overview.data.title} guide`}
+  title={`${page.data.title} | ${name} | Open Gaming Collective`}
+  description={description}
+  navLabel={`${name} guide`}
   sections={[
     {
-      label: overview.data.title,
-      href: hrefOf(overview),
+      label: name,
       steps: true,
-      links: pages.slice(1).map((p) => ({ href: hrefOf(p), title: p.data.title })),
+      links: pages.map((p) => ({ href: hrefOf(p), title: p.data.title })),
     },
   ]}
   current={hrefOf(page)}
@@ -62,13 +59,13 @@ const updated = lastUpdatedOf(page);
       {previous && (
         <a class="pager-previous" href={hrefOf(previous)} rel="prev">
           <span>Previous</span>
-          {titleOf(previous)}
+          {previous.data.title}
         </a>
       )}
       {next && (
         <a class="pager-next" href={hrefOf(next)} rel="next">
           <span>Next</span>
-          {titleOf(next)}
+          {next.data.title}
         </a>
       )}
     </nav>

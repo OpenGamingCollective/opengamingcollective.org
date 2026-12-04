@@ -2,7 +2,7 @@ import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 import { GOVERNANCE_PATTERN, governanceDir } from "./lib/governance";
-import { GUIDES_PATTERN, POSTS_PATTERN, guidePageId, guidesDir, postId, postsDir } from "./lib/blog";
+import { GUIDE_INFO_PATTERN, GUIDES_PATTERN, POSTS_PATTERN, guidesDir, pageId, postsDir } from "./lib/blog";
 
 const governance = defineCollection({
   loader: glob({
@@ -15,7 +15,7 @@ const posts = defineCollection({
   loader: glob({
     base: postsDir,
     pattern: POSTS_PATTERN,
-    generateId: ({ entry }) => postId(entry),
+    generateId: ({ entry }) => pageId(entry),
   }),
   schema: ({ image }) =>
     z
@@ -36,11 +36,22 @@ const guides = defineCollection({
   loader: glob({
     base: guidesDir,
     pattern: GUIDES_PATTERN,
-    generateId: ({ entry }) => guidePageId(entry),
+    generateId: ({ entry }) => pageId(entry),
   }),
   schema: z.strictObject({
     title: z.string(),
-    description: z.string().optional(),
+  }),
+});
+
+const guideInfo = defineCollection({
+  loader: glob({
+    base: guidesDir,
+    pattern: GUIDE_INFO_PATTERN,
+    generateId: ({ entry }) => entry.split("/")[0],
+  }),
+  schema: z.strictObject({
+    name: z.string(),
+    description: z.string(),
   }),
 });
 
@@ -48,4 +59,5 @@ export const collections = {
   governance,
   posts,
   guides,
+  guideInfo,
 };

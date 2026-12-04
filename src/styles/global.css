@@ -1167,20 +1167,10 @@ a.member-tag:hover {
   letter-spacing: -0.01em;
 }
 
-.post-row-title a {
-  color: var(--text);
-  transition: color 0.2s ease;
-}
-
 .post-row-title a::after {
   content: "";
   position: absolute;
   inset: 0;
-}
-
-.post-row:hover .post-row-title a {
-  opacity: 1;
-  color: var(--accent);
 }
 
 .post-row-title a:focus-visible {
@@ -1346,15 +1336,6 @@ a.member-tag:hover {
   margin-bottom: var(--space-1);
 }
 
-.guide h2 a {
-  color: var(--text);
-}
-
-.guide h2 a:hover {
-  opacity: 1;
-  color: var(--accent);
-}
-
 .guide-description {
   color: var(--text-muted);
   margin-bottom: var(--space-3);
@@ -1476,21 +1457,6 @@ a.member-tag:hover {
   }
 }
 
-.docs-nav .docs-nav-label a {
-  display: inline;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  font-size: inherit;
-  font-weight: inherit;
-  color: var(--text);
-}
-
-.docs-nav .docs-nav-label a:hover,
-.docs-nav .docs-nav-label a[aria-current="page"] {
-  color: var(--accent);
-}
-
 @media (min-width: 901px) {
   .nav-icons .icon-btn {
     width: 2.25rem;
@@ -1582,11 +1548,6 @@ a.member-tag:hover {
   line-height: 1.3;
 }
 
-.post-card-title a {
-  color: var(--text);
-  transition: color 0.2s ease;
-}
-
 .post-card-title a::after {
   content: "";
   position: absolute;
@@ -1595,11 +1556,6 @@ a.member-tag:hover {
 
 .post-card-title a:focus-visible {
   outline: none;
-}
-
-.post-card:hover .post-card-title a {
-  opacity: 1;
-  color: var(--accent);
 }
 
 .post-card-body p {

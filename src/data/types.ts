@@ -10,7 +10,6 @@ export interface PersonLink {
 
 export interface MemberGroup {
   title: InlineSegment[];
-  statement: InlineSegment[];
   members: PersonLink[];
 }
 

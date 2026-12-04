@@ -535,12 +535,6 @@ code {
   color: var(--accent);
 }
 
-.member-body .statement {
-  font-size: 1rem;
-  max-width: 68ch;
-  margin-bottom: var(--space-2);
-}
-
 .member-list {
   display: flex;
   flex-wrap: wrap;

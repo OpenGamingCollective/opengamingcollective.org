@@ -1,0 +1,25 @@
+---
+import { formatDate } from "../lib/blog";
+import type { Guide } from "../lib/guides";
+
+interface Props {
+  guide: Guide;
+  heading?: "h2" | "h3";
+}
+const { guide, heading: Heading = "h2" } = Astro.props;
+---
+<div class="guide">
+  <Heading class="guide-title"><a href={guide.steps[0].href}>{guide.title}</a></Heading>
+  <p class="guide-description">{guide.description}</p>
+  {guide.updated && (
+    <p class="guide-updated">
+      Last updated <time datetime={guide.updated.toISOString()}>{formatDate(guide.updated)}</time>
+    </p>
+  )}
+  <ol class="docs-steps guide-steps">
+    {guide.steps.map((step) => (
+      <li><a href={step.href}>{step.title}</a></li>
+    ))}
+  </ol>
+  <a href={guide.steps[0].href} class="btn btn-primary">Start the guide</a>
+</div>

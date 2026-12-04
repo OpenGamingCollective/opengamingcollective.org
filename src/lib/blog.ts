@@ -1,4 +1,5 @@
 import { execFileSync } from "node:child_process";
+import { globSync } from "node:fs";
 import { relative, resolve } from "node:path";
 import type { CollectionEntry } from "astro:content";
 
@@ -21,6 +22,13 @@ export const guidePageId = (source: string) =>
 
 export const POSTS_PATTERN = "*/index.md";
 export const GUIDES_PATTERN = "*/*.md";
+
+export const listBlogRoutes = () => [
+  "/blog/",
+  ...globSync(POSTS_PATTERN, { cwd: postsDir }).map((source) => `/blog/${postId(source)}/`),
+  "/guides/",
+  ...globSync(GUIDES_PATTERN, { cwd: guidesDir }).map((source) => `/guides/${guidePageId(source)}/`),
+];
 
 export const guideOf = (page: GuidePage) => page.id.split("/")[0];
 

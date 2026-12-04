@@ -1,0 +1,97 @@
+---
+import type { MarkdownHeading } from "astro";
+import Layout from "../layouts/Layout.astro";
+import DocsNav, { type NavSection } from "./DocsNav.astro";
+import DocsToc from "./DocsToc.astro";
+
+interface Props {
+  title: string;
+  description?: string;
+  navLabel: string;
+  sections: NavSection[];
+  current: string;
+  headings: MarkdownHeading[];
+}
+const { title, description, navLabel, sections, current, headings } = Astro.props;
+const toc = headings.filter((h) => h.depth === 2);
+const hasToc = toc.length > 1;
+---
+
+<Layout title={title} description={description}>
+  <div class="docs-bar">
+    <div class="docs-bar-inner">
+      <details class="docs-bar-menu">
+        <summary>Menu</summary>
+        <div class="docs-bar-panel">
+          <DocsNav label={navLabel} sections={sections} current={current} />
+        </div>
+      </details>
+      {hasToc && (
+        <details class="docs-bar-toc">
+          <summary>On this page <span class="docs-bar-current">{toc[0].text}</span></summary>
+          <div class="docs-bar-panel">
+            <DocsToc headings={toc} label={false} />
+          </div>
+        </details>
+      )}
+    </div>
+  </div>
+
+  <div class="docs-layout">
+    <aside class="docs-sidebar" aria-label={navLabel}>
+      <DocsNav label={navLabel} sections={sections} current={current} />
+    </aside>
+
+    <article class="docs-article">
+      <slot />
+    </article>
+
+    {hasToc && (
+      <aside class="docs-toc" aria-label="On this page">
+        <DocsToc headings={toc} />
+      </aside>
+    )}
+  </div>
+</Layout>
+
+<script>
+  const header = document.querySelector<HTMLElement>(".site-header");
+  const setHeaderHeight = () =>
+    document.documentElement.style.setProperty("--header-height", `${header?.offsetHeight ?? 69}px`);
+  setHeaderHeight();
+  addEventListener("resize", setHeaderHeight);
+
+  const bar = document.querySelector<HTMLElement>(".docs-bar");
+  const dropdowns = [...document.querySelectorAll<HTMLDetailsElement>(".docs-bar details")];
+
+  dropdowns.forEach((d) =>
+    d.addEventListener("toggle", () => {
+      if (d.open) dropdowns.forEach((o) => o !== d && (o.open = false));
+    }),
+  );
+  bar?.addEventListener("click", (e) => {
+    if ((e.target as HTMLElement).closest("a")) dropdowns.forEach((d) => (d.open = false));
+  });
+  document.addEventListener("click", (e) => {
+    if (!bar?.contains(e.target as Node)) dropdowns.forEach((d) => (d.open = false));
+  });
+
+  const tocLinks = [...document.querySelectorAll<HTMLAnchorElement>(".docs-toc-list a")];
+  const ids = [...new Set(tocLinks.map((a) => decodeURIComponent(a.hash.slice(1))))];
+  const headings = ids.map((id) => document.getElementById(id)).filter((h): h is HTMLElement => h !== null);
+  const currentLabel = document.querySelector(".docs-bar-current");
+
+  const update = () => {
+    let active = headings[0];
+    for (const h of headings) {
+      if (h.getBoundingClientRect().top <= 200) active = h;
+    }
+    tocLinks.forEach((a) => a.classList.toggle("is-active", a.hash === `#${active?.id}`));
+    if (currentLabel && active) currentLabel.textContent = active.textContent;
+  };
+
+  if (headings.length) {
+    addEventListener("scroll", update, { passive: true });
+    update();
+  }
+</script>

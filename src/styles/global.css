@@ -1427,6 +1427,53 @@ a.member-tag:hover {
   }
 }
 
+.code-block {
+  position: relative;
+  margin-block: var(--space-3);
+}
+
+.markdown-content .code-block pre {
+  margin-block: 0;
+}
+
+/* Code blocks stay dark in both themes. */
+.copy-code {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.4rem;
+  width: 2rem;
+  height: 2rem;
+  color: #8b949e;
+  background: #0d1117;
+  opacity: 0;
+}
+
+.code-block:hover .copy-code,
+.copy-code:focus-visible {
+  opacity: 1;
+}
+
+.copy-code:hover,
+.copy-code:focus-visible {
+  color: #e6edf3;
+  background: #21262d;
+}
+
+.copy-code .icon-check,
+.copy-code.is-copied .icon-copy {
+  display: none;
+}
+
+.copy-code.is-copied .icon-check {
+  display: inline;
+}
+
+@media (hover: none) {
+  .copy-code {
+    opacity: 1;
+  }
+}
+
 .docs-nav .docs-nav-label a {
   display: inline;
   margin: 0;

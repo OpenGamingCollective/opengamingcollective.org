@@ -26,6 +26,7 @@ const posts = defineCollection({
         description: z.string(),
         date: z.coerce.date(),
         authors: z.array(author).nonempty(),
+        coauthors: z.array(author).default([]),
         tags: z.array(z.string()).nonempty(),
         featured: z.boolean().default(false),
         cover: image().optional(),

@@ -1257,6 +1257,10 @@ a.member-tag:hover {
   max-width: 100%;
 }
 
+.post-coauthors {
+  flex-basis: 100%;
+}
+
 .post-author {
   color: var(--text);
   font-weight: 600;

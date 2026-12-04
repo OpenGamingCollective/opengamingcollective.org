@@ -25,10 +25,11 @@ pnpm run build
 
 ## External Content
 
-The build reads two sibling clones:
+The build reads three sibling clones:
 
 - `../organization-governance`: the `/governance` pages (override with `GOVERNANCE_DIR`)
 - `../infra`: the Collective section, via `nix-instantiate` (override with `INFRA_DIR`; needs Nix)
+- `../blog`: the `/blog` posts and `/guides` (override with `BLOG_DIR`)
 
 ## Analytics (Plausible)
 

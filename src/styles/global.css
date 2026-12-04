@@ -367,7 +367,7 @@ code {
   background: var(--accent-glow);
   padding: 0.2em 0.4em;
   border-radius: var(--radius-sm);
-  color: var(--accent);
+  color: light-dark(#00636a, #00d5dd);
   font-size: 0.85em;
 }
 

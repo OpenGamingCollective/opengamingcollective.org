@@ -5,21 +5,15 @@ import type { InlineSegment, PersonLink } from "../data/types";
 
 interface Props {
   title: InlineSegment[];
-  statement: InlineSegment[];
   members: PersonLink[];
 }
-const { title, statement, members } = Astro.props;
+const { title, members } = Astro.props;
 ---
 <article class="member-row">
   <h4 class="member-name">
     <InlineContent segments={title} />
   </h4>
   <div class="member-body">
-    {statement.length > 0 && (
-      <p class="statement">
-        <InlineContent segments={statement} />
-      </p>
-    )}
     <div class="member-list">
       <span class="list-label">Members</span>
       <PeopleTags people={members} />

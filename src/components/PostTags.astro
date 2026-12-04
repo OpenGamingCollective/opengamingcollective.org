@@ -1,0 +1,9 @@
+---
+interface Props {
+  tags: string[];
+}
+const { tags } = Astro.props;
+---
+<ul class="post-tags" aria-label="Tags">
+  {tags.map((tag) => <li>{tag}</li>)}
+</ul>

@@ -8,6 +8,7 @@ interface Props {
   description?: string;
   canonical?: string;
   ogImage?: string;
+  width?: "wide" | "reading";
 }
 
 const {
@@ -15,7 +16,8 @@ const {
   description =
     "A collaborative working group building a unified set of gaming-focused components for the Linux ecosystem. Focused on upstream-first development.",
   canonical,
-  ogImage = "/social-preview.webp"
+  ogImage = "/social-preview.webp",
+  width = "wide",
 } = Astro.props;
 
 const siteUrl = Astro.site ?? new URL("https://opengamingcollective.org");
@@ -106,7 +108,7 @@ const plausibleSrc =
   </head>
   <body>
     <Header />
-    <main class="site-main container">
+    <main class:list={["site-main container", `site-main-${width}`]}>
       <slot />
     </main>
     <Footer />

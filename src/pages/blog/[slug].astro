@@ -1,0 +1,58 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { getCollection, render } from "astro:content";
+import PostCard from "../../components/PostCard.astro";
+import PostTags from "../../components/PostTags.astro";
+import { editUrlOf, formatDate, sortPosts, type Post } from "../../lib/blog";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("posts");
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props as { post: Post };
+const { Content } = await render(post);
+
+const posts = sortPosts(await getCollection("posts"));
+const related = posts
+  .filter((p) => p.id !== post.id)
+  .map((p) => ({ post: p, shared: p.data.tags.filter((tag) => post.data.tags.includes(tag)).length }))
+  .filter(({ shared }) => shared > 0)
+  .sort((a, b) => b.shared - a.shared)
+  .slice(0, 3)
+  .map(({ post }) => post);
+---
+
+<Layout title={`${post.data.title} | Open Gaming Collective`} description={post.data.description} width="reading">
+  <article class="post">
+    <header class="post-header">
+      <time class="post-date" datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+      <h1>{post.data.title}</h1>
+      <p class="post-standfirst">{post.data.description}</p>
+      <div class="post-byline">
+        <span>By {post.data.authors.join(", ")}</span>
+        <PostTags tags={post.data.tags} />
+      </div>
+    </header>
+    <div class="markdown-content">
+      <Content />
+    </div>
+    <p class="post-edit">
+      Spotted a mistake or something out of date?{" "}
+      <a href={editUrlOf(post)} target="_blank" rel="noopener noreferrer">Suggest a change on GitHub</a>
+    </p>
+    {related.length > 0 && (
+      <section class="post-related" aria-labelledby="related-posts">
+        <h2 id="related-posts">Related posts</h2>
+        <ul class="post-cards-stack">
+          {related.map((p) => (
+            <li><PostCard post={p} compact /></li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </article>
+</Layout>

@@ -1,0 +1,35 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PostCard from "../../components/PostCard.astro";
+import PostList from "../../components/PostList.astro";
+import { getCollection } from "astro:content";
+import { sortPosts } from "../../lib/blog";
+
+const posts = sortPosts(await getCollection("posts"));
+const featured = posts.filter((post) => post.data.featured);
+const rest = posts.filter((post) => !post.data.featured);
+---
+
+<Layout
+  title="Blog | Open Gaming Collective"
+  description="News and stories from the Open Gaming Collective."
+>
+  <section class="hero">
+    <div class="text-block">
+      <h1>Blog</h1>
+      <p class="lead-text">Updates from OGC projects and members.</p>
+    </div>
+  </section>
+
+  {posts.length === 0 && <p class="section-note">No posts yet.</p>}
+
+  {featured.length > 0 && (
+    <ul class="featured-posts">
+      {featured.map((post) => (
+        <li><PostCard post={post} heading="h2" wide /></li>
+      ))}
+    </ul>
+  )}
+
+  {rest.length > 0 && <PostList posts={rest} columns />}
+</Layout>

@@ -1,0 +1,33 @@
+---
+import { Image } from "astro:assets";
+import PostTags from "./PostTags.astro";
+import { formatDate, type Post } from "../lib/blog";
+
+interface Props {
+  post: Post;
+  heading?: "h2" | "h3";
+  wide?: boolean;
+  compact?: boolean;
+}
+const { post, heading: Heading = "h3", wide = false, compact = false } = Astro.props;
+---
+<article class:list={["post-card", { "post-card-wide": wide, "post-card-compact": compact }]}>
+  {post.data.cover && (
+    <Image
+      class="post-card-cover"
+      src={post.data.cover}
+      alt={post.data.coverAlt ?? ""}
+      widths={compact ? [160, 320] : [320, 640]}
+      sizes={compact ? "160px" : "(max-width: 600px) 100vw, 320px"}
+    />
+  )}
+  <div class="post-card-body">
+    <time class="post-card-date" datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+    <Heading class="post-card-title"><a href={`/blog/${post.id}/`}>{post.data.title}</a></Heading>
+    <p>{post.data.description}</p>
+    <div class="post-row-meta">
+      <span>By {post.data.authors.join(", ")}</span>
+      <PostTags tags={post.data.tags} />
+    </div>
+  </div>
+</article>

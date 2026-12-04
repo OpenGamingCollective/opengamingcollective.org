@@ -61,6 +61,13 @@ jobs:
             modules/inventory/members.nix
             modules/inventory/website.nix
           sparse-checkout-cone-mode: false
+      - name: Checkout blog
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: OpenGamingCollective/blog
+          path: .external/blog
+          fetch-depth: 0
+          persist-credentials: false
       - name: Install Nix
         uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31.11.5
 
@@ -81,3 +88,4 @@ jobs:
         env:
           GOVERNANCE_DIR: .external/organization-governance
           INFRA_DIR: .external/infra
+          BLOG_DIR: .external/blog

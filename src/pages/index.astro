@@ -77,24 +77,6 @@ const latestPosts = sortPosts(await getCollection("posts")).slice(0, 3);
     </p>
   </PageSection>
 
-  <PageSection id="members" title="The Collective">
-    <div class="subgroup">
-      <h3 class="subgroup-title">Member Organizations</h3>
-      <div class="member-rows">
-        {memberOrgs.map((member) => (
-          <MemberCard {...member} />
-        ))}
-      </div>
-    </div>
-
-    <div class="subgroup">
-      <h3 class="subgroup-title">Core Contributors</h3>
-      <div class="member-list">
-        <PeopleTags people={contributors} />
-      </div>
-    </div>
-  </PageSection>
-
   <PageSection
     id="downloads"
     title="Get an OGC-powered OS"
@@ -118,4 +100,22 @@ const latestPosts = sortPosts(await getCollection("posts")).slice(0, 3);
       </p>
     </PageSection>
   )}
+
+  <PageSection id="members" title="The Collective">
+    <div class="subgroup">
+      <h3 class="subgroup-title">Member Organizations</h3>
+      <div class="member-rows">
+        {memberOrgs.map((member) => (
+          <MemberCard {...member} />
+        ))}
+      </div>
+    </div>
+
+    <div class="subgroup">
+      <h3 class="subgroup-title">Core Contributors</h3>
+      <div class="member-list">
+        <PeopleTags people={contributors} />
+      </div>
+    </div>
+  </PageSection>
 </Layout>

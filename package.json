@@ -25,13 +25,6 @@
     "@types/node": "^26.6.11",
     "prettier": "^3.10.2"
   },
-  "pnpm": {
-    "overrides": {
-      "js-yaml": ">=4.3.1",
-      "nanoid@3": "3.3.18",
-      "sharp": "^0.35.0"
-    }
-  },
   "dependencies": {
     "astro": "^7.4.14",
     "sharp": "^0.35.6"

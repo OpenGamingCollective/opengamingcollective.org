@@ -46,6 +46,7 @@ const data = load();
 
 export const memberOrgs: MemberGroup[] = data.orgs.map((org) => ({
   title: toTitle(org),
+  statement: org.statement,
   members: org.members.map(toPerson),
 }));
 

@@ -6,7 +6,9 @@ import PeopleTags from '../components/PeopleTags.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import DownloadCard from '../components/DownloadCard.astro';
 import PageSection from '../components/PageSection.astro';
+import FounderStatements from '../components/FounderStatements.astro';
 import { downloads, founders, projects } from "../data/site";
+import type { InlineSegment } from "../data/types";
 import { contributors, memberOrgs } from "../lib/collective";
 import PostCard from "../components/PostCard.astro";
 import PostList from "../components/PostList.astro";
@@ -21,6 +23,15 @@ const posts = sortPosts(await getCollection("posts"));
 const featuredPost = posts.find((post) => post.data.featured);
 const recentPosts = posts.filter((post) => post !== featuredPost).slice(0, 4);
 const guide = latestGuide(await listGuides());
+
+// Same order as the "Founded by" line.
+const linkLabels = (segments: InlineSegment[]) =>
+  segments.flatMap((s) => (s.type === "link" ? [s.label] : [])).join(" & ");
+const founderNames = founders.map(linkLabels);
+const founderStatements = memberOrgs
+  .filter((org) => org.statement && founderNames.includes(linkLabels(org.title)))
+  .sort((a, b) => founderNames.indexOf(linkLabels(a.title)) - founderNames.indexOf(linkLabels(b.title)))
+  .map((org) => ({ name: linkLabels(org.title), title: org.title, text: org.statement }));
 
 ---
 
@@ -44,6 +55,7 @@ const guide = latestGuide(await listGuides());
           </>
         ))}
       </p>
+      {founderStatements.length > 0 && <FounderStatements statements={founderStatements} />}
     </div>
   </section>
 

@@ -1,0 +1,425 @@
+---
+import InlineContent from "./InlineContent.astro";
+import type { InlineSegment } from "../data/types";
+
+interface Props {
+  statements: { name: string; title: InlineSegment[]; text: string }[];
+}
+const { statements } = Astro.props;
+---
+<button type="button" class="fs-open" aria-haspopup="dialog" hidden>
+  Read the founding statements
+</button>
+
+<dialog class="fs" aria-labelledby="fs-title">
+  <button type="button" class="fs-close" aria-label="Close">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg>
+  </button>
+
+  <div class="fs-rail">
+    <h2 id="fs-title" class="fs-title">Founding statements</h2>
+    <div class="fs-tabs" role="tablist" aria-orientation="vertical" aria-labelledby="fs-title">
+      {statements.map((statement, i) => (
+        <button
+          type="button"
+          role="tab"
+          id={`fs-tab-${i}`}
+          aria-controls={`fs-panel-${i}`}
+          aria-selected={i === 0 ? "true" : "false"}
+          tabindex={i === 0 ? 0 : -1}
+        >
+          {statement.name}
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <div class="fs-body">
+    <!-- Every panel shares one cell, so the dialog is as tall as the longest and never jumps. -->
+    <div class="fs-panels">
+      {statements.map((statement, i) => (
+        <figure class="fs-panel" id={`fs-panel-${i}`} role="tabpanel" aria-labelledby={`fs-tab-${i}`} hidden={i > 0}>
+          <blockquote><p>{statement.text}</p></blockquote>
+          <figcaption class="fs-source">
+            <InlineContent segments={statement.title} />
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+
+    <div class="fs-nav">
+      <button type="button" class="fs-step" data-step="-1">
+        <span aria-hidden="true">←</span> Previous
+      </button>
+      <button type="button" class="fs-step" data-step="1">
+        Next<span class="fs-next-name"></span> <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const open = document.querySelector<HTMLButtonElement>(".fs-open");
+  const dialog = document.querySelector<HTMLDialogElement>(".fs");
+
+  if (open && dialog) {
+    const tabs = [...dialog.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panels = [...dialog.querySelectorAll<HTMLElement>('[role="tabpanel"]')];
+    const nextName = dialog.querySelector(".fs-next-name")!;
+    let current = 0;
+
+    const show = (index: number, focusTab = false) => {
+      current = (index + tabs.length) % tabs.length;
+      tabs.forEach((tab, i) => {
+        const active = i === current;
+        tab.setAttribute("aria-selected", String(active));
+        tab.tabIndex = active ? 0 : -1;
+        panels[i].hidden = !active;
+      });
+      nextName.textContent = `: ${tabs[(current + 1) % tabs.length].textContent!.trim()}`;
+      if (focusTab) tabs[current].focus();
+      tabs[current].scrollIntoView({ block: "nearest", inline: "nearest" });
+    };
+
+    open.hidden = false;
+    open.addEventListener("click", () => {
+      show(0);
+      dialog.showModal();
+      tabs[0].focus();
+    });
+
+    dialog.querySelector(".fs-close")!.addEventListener("click", () => dialog.close());
+    // Clicks on the backdrop land on the dialog element itself.
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+
+    tabs.forEach((tab, i) => tab.addEventListener("click", () => show(i)));
+    for (const step of dialog.querySelectorAll<HTMLButtonElement>(".fs-step")) {
+      step.addEventListener("click", () => show(current + Number(step.dataset.step)));
+    }
+
+    dialog.addEventListener("keydown", (event) => {
+      const onTab = tabs.includes(event.target as HTMLButtonElement);
+      const step =
+        event.key === "ArrowRight" || (onTab && event.key === "ArrowDown")
+          ? 1
+          : event.key === "ArrowLeft" || (onTab && event.key === "ArrowUp")
+            ? -1
+            : 0;
+      if (!step) return;
+      event.preventDefault();
+      show(current + step, onTab);
+    });
+  }
+</script>
+
+<style>
+  .fs-open {
+    margin-top: 0.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--accent);
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    text-underline-offset: 3px;
+    transition: text-decoration-color 0.2s ease;
+  }
+
+  .fs-open::after {
+    content: " →";
+  }
+
+  .fs-open:hover {
+    text-decoration-color: var(--accent);
+  }
+
+  [role="tab"]:focus-visible {
+    outline: 0 !important;
+    color: var(--text) !important;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .fs-open:focus-visible,
+  .fs button:not([role="tab"]):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  .fs {
+    width: min(54rem, calc(100vw - 2rem));
+    max-height: calc(100dvh - 2rem);
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--card-bg);
+    color: var(--text);
+    box-shadow: 0 24px 64px -16px rgb(0 0 0 / 0.5);
+  }
+
+  .fs[open] {
+    display: grid;
+    grid-template-columns: 15.5rem minmax(0, 1fr);
+    animation: fs-in 0.2s ease;
+  }
+
+  .fs::backdrop {
+    background: rgb(0 0 0 / 0.6);
+    backdrop-filter: blur(2px);
+  }
+
+  @keyframes fs-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.99);
+    }
+  }
+
+  .fs button {
+    border: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .fs-close {
+    position: absolute;
+    top: var(--space-2);
+    right: var(--space-2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 9999px !important;
+    color: var(--text-muted) !important;
+    transition:
+      color 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  .fs-close:hover {
+    color: var(--text) !important;
+    background: var(--tag-bg) !important;
+  }
+
+  .fs-close svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .fs-rail {
+    padding: var(--space-4) var(--space-3);
+    border-right: 1px solid var(--border);
+    background: var(--bg);
+    border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+  }
+
+  .fs-title {
+    margin-bottom: var(--space-2);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .fs-tabs {
+    display: flex;
+    flex-direction: column;
+    border-left: 1px solid var(--border);
+  }
+
+  [role="tab"] {
+    margin-left: -1px;
+    padding: 0.4rem 0 0.4rem 0.85rem !important;
+    border-left: 2px solid transparent !important;
+    font-size: 0.9rem !important;
+    font-weight: 500;
+    line-height: 1.4;
+    text-align: left;
+    color: var(--text-muted) !important;
+    transition:
+      color 0.15s ease,
+      border-color 0.15s ease;
+  }
+
+  [role="tab"]:hover {
+    color: var(--text) !important;
+  }
+
+  [role="tab"][aria-selected="true"] {
+    font-weight: 600;
+    color: var(--accent) !important;
+    border-left-color: var(--accent) !important;
+  }
+
+  .fs-body {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: var(--space-4) var(--space-4) var(--space-3);
+  }
+
+  .fs-panels {
+    display: grid;
+    flex: 1;
+  }
+
+  .fs-panel {
+    grid-area: 1 / 1;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .fs-panel[hidden] {
+    display: flex;
+    visibility: hidden;
+  }
+
+  .fs-panel:not([hidden]) {
+    animation: fs-panel-in 0.25s ease;
+  }
+
+  @keyframes fs-panel-in {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
+
+  .fs-panel blockquote::before {
+    content: "\201C";
+    display: block;
+    height: 2.25rem;
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--accent);
+  }
+
+  .fs-panel p {
+    font-size: clamp(1.05rem, 1rem + 0.35vw, 1.25rem);
+    line-height: 1.6;
+    letter-spacing: -0.005em;
+    text-wrap: pretty;
+  }
+
+  .fs-source {
+    margin-top: var(--space-3);
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .fs-source :global(a) {
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(in srgb, var(--text) 35%, transparent);
+    text-underline-offset: 4px;
+    transition:
+      color 0.2s ease,
+      text-decoration-color 0.2s ease;
+  }
+
+  .fs-source :global(a)::after {
+    content: "↗";
+    margin-left: 0.15em;
+    font-size: 0.8em;
+    color: var(--text-muted);
+  }
+
+  .fs-source :global(a:hover) {
+    opacity: 1;
+    color: var(--accent);
+    text-decoration-color: var(--accent);
+  }
+
+  .fs-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-2);
+    margin-top: var(--space-4);
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--border);
+  }
+
+  .fs-step {
+    padding: 0.35rem 0 !important;
+    font-size: 0.9rem !important;
+    font-weight: 600;
+    color: var(--text-muted) !important;
+    transition: color 0.2s ease;
+  }
+
+  .fs-step:hover {
+    color: var(--accent) !important;
+  }
+
+  .fs-next-name {
+    color: var(--text);
+  }
+
+  .fs-step:hover .fs-next-name {
+    color: inherit;
+  }
+
+  @media (max-width: 640px) {
+    .fs[open] {
+      grid-template-columns: minmax(0, 1fr);
+      overflow-y: auto;
+    }
+
+    .fs-rail {
+      padding: var(--space-3) var(--space-3) 0;
+      border-right: 0;
+      border-bottom: 1px solid var(--border);
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    }
+
+    .fs-tabs {
+      flex-direction: row;
+      overflow-x: auto;
+      scrollbar-width: none;
+      border-left: 0;
+    }
+
+    [role="tab"] {
+      flex: none;
+      margin: 0 0 -1px;
+      padding: 0.5rem 0.75rem !important;
+      border-left: 0 !important;
+      border-bottom: 2px solid transparent !important;
+      white-space: nowrap;
+    }
+
+    [role="tab"][aria-selected="true"] {
+      border-bottom-color: var(--accent) !important;
+    }
+
+    .fs-body {
+      padding: var(--space-3);
+    }
+
+    .fs-next-name {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fs[open],
+    .fs-panel:not([hidden]) {
+      animation: none;
+    }
+  }
+</style>

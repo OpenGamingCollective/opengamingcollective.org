@@ -1,106 +1,145 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import InlineContent from '../components/InlineContent.astro';
 import MemberCard from '../components/MemberCard.astro';
+import PeopleTags from '../components/PeopleTags.astro';
+import ProjectCard from '../components/ProjectCard.astro';
 import DownloadCard from '../components/DownloadCard.astro';
 import PageSection from '../components/PageSection.astro';
-import { downloads, members, partners } from "../data/site";
+import FounderStatements from '../components/FounderStatements.astro';
+import { downloads, founders, projects } from "../data/site";
+import type { InlineSegment } from "../data/types";
+import { contributors, memberOrgs } from "../lib/collective";
+import PostCard from "../components/PostCard.astro";
+import PostList from "../components/PostList.astro";
+import GuideCard from "../components/GuideCard.astro";
+import { latestGuide, listGuides } from "../lib/guides";
+import { sortPosts } from "../lib/blog";
+import { getCollection } from "astro:content";
+
+const upstreamFirst = projects.filter((p) => p.group === "upstream-first");
+const hosted = projects.filter((p) => p.group === "hosted");
+const posts = sortPosts(await getCollection("posts"));
+const featuredPost = posts.find((post) => post.data.featured);
+const recentPosts = posts.filter((post) => post !== featuredPost).slice(0, 4);
+const guide = latestGuide(await listGuides());
+
+// Same order as the "Founded by" line.
+const linkLabels = (segments: InlineSegment[]) =>
+  segments.flatMap((s) => (s.type === "link" ? [s.label] : [])).join(" & ");
+const founderNames = founders.map(linkLabels);
+const founderStatements = memberOrgs
+  .filter((org) => org.statement && founderNames.includes(linkLabels(org.title)))
+  .sort((a, b) => founderNames.indexOf(linkLabels(a.title)) - founderNames.indexOf(linkLabels(b.title)))
+  .map((org) => ({ name: linkLabels(org.title), title: org.title, text: org.statement }));
+
 ---
 
-<Layout title="Open Gaming Collective | The Future of Linux Gaming">
+<Layout title="Open Gaming Collective">
   <section id="hero" class="hero">
     <div class="text-block">
-      <h1>Leveling Up the Ecosystem, <span>Together.</span></h1>
+      <h1>Open Gaming Collective</h1>
       <p class="lead-text">
-        The <strong>Open Gaming Collective (OGC)</strong> is building a
-        <strong> unified</strong> set of gaming-focused components used across
-        the Linux ecosystem.
+        OGC is a working group of Linux distributions
+        and developers. Our mission is to provide a collaborative framework
+        for upstream changes to the gaming components every project relies
+        on, open to any organization or individual working to improve the
+        open source gaming ecosystem.
       </p>
+      <p class="hero-members">
+        {"Founded by "}
+        {founders.map((founder, i) => (
+          <>
+            <InlineContent segments={founder} />
+            {i < founders.length - 2 ? ", " : i === founders.length - 2 ? " and " : "."}
+          </>
+        ))}
+      </p>
+      {founderStatements.length > 0 && <FounderStatements statements={founderStatements} />}
     </div>
   </section>
 
-  <PageSection id="about" title="The Mission">
-    <div class="section-stack text-block">
-      <p>
-        Open Gaming Collective (OGC) is a working group for organizations and
-        individuals interested in improving the open source gaming ecosystem.
-        The mission is to provide a collaborative framework for upstream
-        changes to the various gaming components that will benefit all
-        projects.
-      </p>
-
-      <aside class="highlight-box">
-        <p>
-          <em
-            >"Distros can now focus on the features and experience that make
-            them unique, rather than repeating the tasks that are the same. In
-            short: we all have <strong>more time to game.</strong>"</em
-          >
-        </p>
-      </aside>
-    </div>
-  </PageSection>
-
-  <PageSection id="members" title="Founding Members">
-    <div class="member-grid">
-      {members.map((member) => (
-        <MemberCard {...member} />
-      ))}
-      <MemberCard {...partners} fullWidth={true} isPartner={true} />
-    </div>
-  </PageSection>
-
   <PageSection
     id="projects"
-    title="Shared Technical Pillars"
-    lead='OGC focuses on the foundational layers of the Linux gaming stack. We host shared components, agreed upon by the members, for all to use, with an "Upstream First" philosophy.'
+    title="Projects"
+    lead="OGC focuses on the foundational layers of the Linux gaming stack. We host shared components, agreed upon by the members, for all to use."
   >
-    <div class="section-stack text-block">
-      <p><strong>Some of the projects we have in mind:</strong></p>
-      <ul class="custom-list">
-        <li>
-          <a
-            href="https://github.com/OpenGamingCollective/linux"
-            target="_blank"
-            rel="noopener noreferrer"
-            >The OGC Kernel</a
-          >
-          — a shared gaming-focused kernel
-        </li>
-        <li>
-          A downstream fork of Gamescope that expands hardware support to more
-          devices
-        </li>
-      </ul>
+    <div class="subgroup">
+      <h3 class="subgroup-title">Upstream first</h3>
+      <p class="subgroup-intro">
+        Changes go to the upstream project first. While they're in review,
+        we carry them in our builds so users get them early.{" "}
+        <a href="/governance#upstream-first">How Upstream First works</a>
+      </p>
+      <div class="project-grid">
+        {upstreamFirst.map((project) => (
+          <ProjectCard {...project} />
+        ))}
+      </div>
+    </div>
 
-      <aside class="highlight-box">
-        <p>
-          <strong>"Upstream First"</strong> is a rigorous technical policy.
-          Any code produced or improved by OGC is intended to live in the
-          original source project (e.g, the official Mesa repository) rather
-          than being maintained as a permanent "patch" or "fork". This enables
-          rapid development while ensuring the long-term health of Linux
-          gaming.
-        </p>
-      </aside>
+    <div class="subgroup">
+      <h3 class="subgroup-title">Hosted by OGC</h3>
+      <p class="subgroup-intro">
+        Independent projects we nurture, and member projects hosted with us.
+      </p>
+      <div class="project-grid">
+        {hosted.map((project) => (
+          <ProjectCard {...project} />
+        ))}
+      </div>
+    </div>
+
+    <p class="section-link">
+      <a href="https://github.com/orgs/OpenGamingCollective/repositories" target="_blank" rel="noopener noreferrer">All repositories on GitHub ↗</a>
+    </p>
+  </PageSection>
+
+  {posts.length > 0 && (
+    <PageSection id="blog" title="Blog">
+      {featuredPost && <PostCard post={featuredPost} heading="h3" wide />}
+      {recentPosts.length > 0 && <PostList posts={recentPosts} heading="h3" columns />}
+      <p class="section-link"><a href="/blog/">All blog posts</a></p>
+    </PageSection>
+  )}
+
+  {guide && (
+    <PageSection id="guides" title="Guides">
+      <GuideCard guide={guide} heading="h3" />
+      <p class="section-link"><a href="/guides/">All guides</a></p>
+    </PageSection>
+  )}
+
+  <PageSection id="members" title="The Collective">
+    <div class="subgroup">
+      <h3 class="subgroup-title">Member Organizations</h3>
+      <div class="member-orgs">
+        {memberOrgs.map((member) => (
+          <MemberCard {...member} />
+        ))}
+      </div>
+    </div>
+
+    <div class="subgroup">
+      <h3 class="subgroup-title">Core Contributors</h3>
+      <div class="member-list">
+        <PeopleTags people={contributors} />
+      </div>
     </div>
   </PageSection>
 
   <PageSection
     id="downloads"
     title="Get an OGC-powered OS"
-    lead="Experience the future of Linux gaming today. Download a distribution powered by OGC components."
+    lead="Download a distribution powered by OGC components."
   >
     <div class="member-grid">
       {downloads.map((dl) => (
         <DownloadCard {...dl} />
       ))}
     </div>
-    <div class="text-block">
-      <aside class="highlight-box secondary-callout">
-        <p>
-          <strong>Looking for a bootable USB solution?</strong> We don't have a recommended unified bootable USB creator yet, but <a href="https://github.com/FyraLabs/moonshot" target="_blank" rel="noopener noreferrer"><strong>Moonshot</strong></a> by Fyra Labs is planned to fill this role in the future.
-        </p>
-      </aside>
-    </div>
+    <p class="section-note">
+      <strong>Looking for a bootable USB solution?</strong> We don't have a recommended unified bootable USB creator yet, but <a href="https://github.com/FyraLabs/moonshot" target="_blank" rel="noopener noreferrer">Moonshot</a> by Fyra Labs is planned to fill this role in the future.
+    </p>
   </PageSection>
 </Layout>

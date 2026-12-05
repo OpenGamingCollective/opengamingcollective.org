@@ -1,0 +1,29 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import GuideCard from "../../components/GuideCard.astro";
+import { listGuides } from "../../lib/guides";
+
+const guides = (await listGuides()).sort((a, b) => a.title.localeCompare(b.title));
+---
+
+<Layout
+  title="Guides | Open Gaming Collective"
+  description="Step-by-step guides from the Open Gaming Collective."
+>
+  <section class="hero">
+    <div class="text-block">
+      <h1>Guides</h1>
+      <p class="lead-text">How-to guides from OGC members.</p>
+    </div>
+  </section>
+
+  {guides.length > 0 ? (
+    <ul class="guide-list">
+      {guides.map((guide) => (
+        <li><GuideCard guide={guide} /></li>
+      ))}
+    </ul>
+  ) : (
+    <p class="section-note">No guides yet.</p>
+  )}
+</Layout>

@@ -23,17 +23,13 @@ Use Node 22.12.0 or newer.
 pnpm run build
 ```
 
-## Governance Content
+## External Content
 
-The governance page is built from a versioned local snapshot at `src/content/governance/index.md`.
+The build reads three sibling clones:
 
-Refresh that snapshot from the upstream governance repository with:
-
-```bash
-pnpm run sync:governance
-```
-
-This keeps production builds deterministic while preserving the upstream source of truth.
+- `../organization-governance`: the `/governance` pages (override with `GOVERNANCE_DIR`)
+- `../infra`: the Collective section, via `nix-instantiate` (override with `INFRA_DIR`; needs Nix)
+- `../blog`: the `/blog` posts and `/guides` (override with `BLOG_DIR`)
 
 ## Analytics (Plausible)
 

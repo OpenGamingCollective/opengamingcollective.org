@@ -20,6 +20,34 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Checkout governance docs
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: OpenGamingCollective/organization-governance
+          path: .external/organization-governance
+          fetch-depth: 0
+      - name: Checkout infra
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: OpenGamingCollective/infra
+          path: .external/infra
+          ssh-key: ${{ secrets.INFRA_DEPLOY_KEY }}
+          persist-credentials: false
+          sparse-checkout: |
+            assets/website
+            modules/inventory/groups.nix
+            modules/inventory/members.nix
+            modules/inventory/website.nix
+          sparse-checkout-cone-mode: false
+      - name: Checkout blog
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: OpenGamingCollective/blog
+          path: .external/blog
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install Nix
+        uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31.11.5
       - name: Configure Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - name: Setup pnpm
@@ -35,6 +63,10 @@ jobs:
         run: pnpm audit --prod
       - name: Build
         run: pnpm run build
+        env:
+          GOVERNANCE_DIR: .external/organization-governance
+          INFRA_DIR: .external/infra
+          BLOG_DIR: .external/blog
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:

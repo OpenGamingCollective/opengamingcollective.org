@@ -24,3 +24,8 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+.direnv/
+
+# other OGC repos checked out by CI
+.external/

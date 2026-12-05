@@ -1,0 +1,57 @@
+---
+import DocsPage from "../../components/DocsPage.astro";
+import { getCollection, render } from "astro:content";
+import {
+  hrefOf,
+  lastUpdatedOf,
+  routeOf,
+  sectionOf,
+  sortDocs,
+  sourceUrlOf,
+  titleOf,
+  type Doc,
+} from "../../lib/governance";
+
+export async function getStaticPaths() {
+  const docs = await getCollection("governance");
+  return docs.map((doc) => ({
+    params: { slug: routeOf(doc) || undefined },
+    props: { doc },
+  }));
+}
+
+const { doc } = Astro.props as { doc: Doc };
+const { Content, headings } = await render(doc);
+
+const docs = sortDocs(await getCollection("governance"));
+const sections = [...new Set(docs.map(sectionOf))].map((name) => ({
+  label: name ? name[0].toUpperCase() + name.slice(1) : "",
+  links: docs.filter((d) => sectionOf(d) === name).map((d) => ({ href: hrefOf(d), title: titleOf(d) })),
+}));
+const current = hrefOf(doc);
+const updated = lastUpdatedOf(doc);
+---
+
+<DocsPage
+  title={`${titleOf(doc)} | Open Gaming Collective`}
+  navLabel="Governance documents"
+  sections={sections}
+  current={current}
+  headings={headings}
+>
+  <p class="docs-meta">
+    {updated && (
+      <>
+        Last updated{" "}
+        <time datetime={updated.toISOString()}>
+          {updated.toLocaleDateString("en", { year: "numeric", month: "long", day: "numeric" })}
+        </time>
+        {" · "}
+      </>
+    )}
+    <a href={sourceUrlOf(doc)} target="_blank" rel="noopener noreferrer">View on GitHub</a>
+  </p>
+  <div class="markdown-content">
+    <Content />
+  </div>
+</DocsPage>

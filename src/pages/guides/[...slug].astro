@@ -1,0 +1,72 @@
+---
+import DocsPage from "../../components/DocsPage.astro";
+import { getCollection, getEntry, render } from "astro:content";
+import { formatDate, guideOf, guidePageHref, lastUpdatedOf, sortGuidePages, type GuidePage } from "../../lib/blog";
+
+export async function getStaticPaths() {
+  const pages = await getCollection("guides");
+  return pages.map((page) => ({
+    params: { slug: page.id },
+    props: { page },
+  }));
+}
+
+const { page } = Astro.props as { page: GuidePage };
+const { Content, headings } = await render(page);
+
+const pages = sortGuidePages(await getCollection("guides", (p) => guideOf(p) === guideOf(page)));
+const guide = await getEntry("guideInfo", guideOf(page));
+if (!guide) {
+  throw new Error(`guides/${guideOf(page)} has no _guide.yml`);
+}
+const { name, description } = guide.data;
+
+const index = pages.findIndex((p) => p.id === page.id);
+const previous = pages[index - 1];
+const next = pages[index + 1];
+const updated = lastUpdatedOf(page);
+---
+
+<DocsPage
+  title={`${page.data.title} | ${name} | Open Gaming Collective`}
+  description={description}
+  navLabel={`${name} guide`}
+  sections={[
+    {
+      label: name,
+      steps: true,
+      links: pages.map((p) => ({ href: guidePageHref(p.id), title: p.data.title })),
+    },
+  ]}
+  current={guidePageHref(page.id)}
+  headings={headings}
+>
+  <p class="docs-meta guide-meta">
+    <a href="/guides/">All guides</a>
+    {updated && (
+      <span>
+        Last updated <time datetime={updated.toISOString()}>{formatDate(updated)}</time>
+      </span>
+    )}
+  </p>
+  <div class="markdown-content">
+    <h1>{page.data.title}</h1>
+    <Content />
+  </div>
+  {(previous || next) && (
+    <nav class="pager" aria-label="Guide pages">
+      {previous && (
+        <a class="pager-previous" href={guidePageHref(previous.id)} rel="prev">
+          <span>Previous</span>
+          {previous.data.title}
+        </a>
+      )}
+      {next && (
+        <a class="pager-next" href={guidePageHref(next.id)} rel="next">
+          <span>Next</span>
+          {next.data.title}
+        </a>
+      )}
+    </nav>
+  )}
+</DocsPage>

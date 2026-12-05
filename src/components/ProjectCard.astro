@@ -1,0 +1,13 @@
+---
+import type { Project } from "../data/types";
+
+type Props = Project;
+const { name, description, url, by } = Astro.props;
+---
+<!-- The whole card is the link, so it gets a hover state (unlike member rows).
+     The credit is plain text: a link can't sit inside another link. -->
+<a href={url} target="_blank" rel="noopener noreferrer" class="card project-card">
+  <h4>{name}</h4>
+  <p>{description}</p>
+  {by && <p class="project-by">by <span class="project-by-name">{by}</span></p>}
+</a>

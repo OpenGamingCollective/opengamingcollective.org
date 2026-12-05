@@ -110,21 +110,6 @@ const founderStatements = memberOrgs
     </PageSection>
   )}
 
-  <PageSection
-    id="downloads"
-    title="Get an OGC-powered OS"
-    lead="Download a distribution powered by OGC components."
-  >
-    <div class="member-grid">
-      {downloads.map((dl) => (
-        <DownloadCard {...dl} />
-      ))}
-    </div>
-    <p class="section-note">
-      <strong>Looking for a bootable USB solution?</strong> We don't have a recommended unified bootable USB creator yet, but <a href="https://github.com/FyraLabs/moonshot" target="_blank" rel="noopener noreferrer">Moonshot</a> by Fyra Labs is planned to fill this role in the future.
-    </p>
-  </PageSection>
-
   <PageSection id="members" title="The Collective">
     <div class="subgroup">
       <h3 class="subgroup-title">Member Organizations</h3>
@@ -141,5 +126,20 @@ const founderStatements = memberOrgs
         <PeopleTags people={contributors} />
       </div>
     </div>
+  </PageSection>
+
+  <PageSection
+    id="downloads"
+    title="Get an OGC-powered OS"
+    lead="Download a distribution powered by OGC components."
+  >
+    <div class="member-grid">
+      {downloads.map((dl) => (
+        <DownloadCard {...dl} />
+      ))}
+    </div>
+    <p class="section-note">
+      <strong>Looking for a bootable USB solution?</strong> We don't have a recommended unified bootable USB creator yet, but <a href="https://github.com/FyraLabs/moonshot" target="_blank" rel="noopener noreferrer">Moonshot</a> by Fyra Labs is planned to fill this role in the future.
+    </p>
   </PageSection>
 </Layout>

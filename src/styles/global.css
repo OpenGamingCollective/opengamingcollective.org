@@ -1013,14 +1013,22 @@ a.member-tag:hover {
   color: var(--text-muted);
 }
 
-.markdown-content table {
-  display: block;
+.markdown-content .table-scroll {
   max-width: 100%;
   overflow-x: auto;
-  border-collapse: collapse;
   margin-block: var(--space-4);
-  font-size: 0.95rem;
   border-radius: var(--radius-md);
+}
+
+.markdown-content .table-scroll:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.markdown-content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
 }
 
 .markdown-content th,

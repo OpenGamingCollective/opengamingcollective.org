@@ -1,4 +1,6 @@
+import { satteri } from "@astrojs/markdown-satteri";
 import { defineConfig } from "astro/config";
+import { hastScrollableTables } from "./src/lib/hast-scrollable-tables";
 
 export default defineConfig({
   site: "https://opengamingcollective.org",
@@ -6,6 +8,7 @@ export default defineConfig({
     domains: ["avatars.githubusercontent.com"],
   },
   markdown: {
+    processor: satteri({ hastPlugins: [hastScrollableTables] }),
     shikiConfig: {
       theme: "github-dark-default",
     },

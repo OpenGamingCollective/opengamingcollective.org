@@ -1,3 +1,9 @@
 onlyBuiltDependencies:
   - esbuild
   - sharp
+auditConfig:
+  ignoreGhsas:
+    # css-what via astro > svgo; remove once svgo allows css-what >=8.1.0
+    - GHSA-4x64-245j-54h4
+    - GHSA-2xp8-p559-r942
+    - GHSA-9j36-46c5-8qff

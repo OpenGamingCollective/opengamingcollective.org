@@ -11,6 +11,7 @@ export const founders: InlineSegment[][] = [
   [{ type: "link", label: "ShadowBlip", href: "https://github.com/ShadowBlip/" }],
   [{ type: "link", label: "PikaOS", href: "https://pika-os.com/" }],
   [{ type: "link", label: "Fyra Labs", href: "https://fyralabs.com/" }],
+  [{ type: "link", label: "Nobara", href: "https://nobaraproject.org/" }],
 ];
 
 export const downloads: DownloadLink[] = [

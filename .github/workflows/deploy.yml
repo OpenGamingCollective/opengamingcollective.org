@@ -7,8 +7,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
@@ -16,16 +14,23 @@ concurrency:
 
 jobs:
   build:
+    name: Build
+    permissions:
+      contents: read
+      pages: read # Required by configure-pages to read the Pages site
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Checkout governance docs
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: OpenGamingCollective/organization-governance
           path: .external/organization-governance
           fetch-depth: 0
+          persist-credentials: false
       - name: Checkout infra
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -73,7 +78,11 @@ jobs:
           path: dist
 
   deploy:
+    name: Deploy
     needs: build
+    permissions:
+      pages: write # Required to deploy to GitHub Pages
+      id-token: write # Required by deploy-pages to verify the deployment
     runs-on: ubuntu-latest
     environment:
       name: github-pages

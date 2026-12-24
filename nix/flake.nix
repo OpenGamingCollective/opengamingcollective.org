@@ -22,6 +22,7 @@
             packages = [
               pkgs."nodejs_${nodeMajor}"
               pkgs."corepack_${nodeMajor}"
+              pkgs.zizmor
             ];
 
             COREPACK_ENABLE_DOWNLOAD_PROMPT = "0";

@@ -38,6 +38,7 @@ env:
 jobs:
   test:
     name: Test
+    if: ${{ !startsWith(github.head_ref, 'dependabot/github_actions/') }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout

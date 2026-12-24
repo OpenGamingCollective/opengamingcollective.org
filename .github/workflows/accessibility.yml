@@ -43,6 +43,7 @@ env:
 jobs:
   test:
     name: Test
+    # skip for dependabot PRs because it doesn't get access to infra repo
     if: ${{ !startsWith(github.head_ref, 'dependabot/github_actions/') }}
     runs-on: ubuntu-latest
     steps:

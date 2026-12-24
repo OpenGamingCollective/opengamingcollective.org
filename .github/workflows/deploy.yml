@@ -3,6 +3,15 @@ name: deploy
 on:
   push:
     branches: ["main"]
+    paths:
+      - ".github/workflows/deploy.yml"
+      - "astro.config.*"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - "public/**"
+      - "src/**"
+      - "tsconfig.json"
   workflow_dispatch:
 
 permissions:
